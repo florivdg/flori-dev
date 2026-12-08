@@ -59,7 +59,7 @@
     "vue-demi"
   ],
   "overrides": {
-    "path-to-regexp": "6.3.0",
+    "path-to-regexp": "9.0.1",
     "@tailwindcss/typography": {
       "postcss-selector-parser": "6.1.6"
     },
