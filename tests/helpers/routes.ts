@@ -44,7 +44,7 @@ export const ROUTES: RouteSpec[] = [
   { name: 'uses', path: '/uses/', chrome: true },
   {
     name: 'browser stats',
-    path: '/uses/browserstats',
+    path: '/uses/browserstats/',
     chrome: true,
     ready: async (page) => {
       await page.getByText('Total default updates').first().waitFor()
