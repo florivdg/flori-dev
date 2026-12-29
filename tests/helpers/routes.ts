@@ -13,6 +13,8 @@ interface RouteSpec {
   /** For the two collection detail shapes, whose slugs are content-dependent. */
   resolve?: (page: Page) => Promise<string>
   chrome: boolean
+  /** The error page is none of the pages the nav lists, so nothing is marked. */
+  unlisted?: boolean
   /** Pages whose main content only exists once client-side data has arrived. */
   ready?: (page: Page) => Promise<void>
 }
@@ -54,6 +56,7 @@ export const ROUTES: RouteSpec[] = [
   { name: 'about', path: '/about/', chrome: true },
   { name: 'imprint', path: '/imprint/', chrome: true },
   { name: 'privacy policy', path: '/privacy-policy/', chrome: true },
+  { name: 'not found', path: '/no-such-page/', chrome: true, unlisted: true },
   { name: 'photo detail', resolve: firstGridDetail, chrome: false },
   { name: 'article', resolve: firstArticle, chrome: true },
 ]

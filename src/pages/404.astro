@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro'
+import DayNightPicture from '../components/DayNightPicture.astro'
+import Tile from '../components/Tile.astro'
+import type { SEOData } from '../types/SEO'
+
+import imageDay from '../assets/images/not_found_day.svg'
+import imageNight from '../assets/images/not_found_night.svg'
+
+/// Page title
+const title = 'Page not found'
+
+/// OpenGraph meta tags data
+const seo: SEOData = {
+  head: {
+    title,
+    description: 'There is nothing at this address.',
+  },
+  og: {
+    type: 'website',
+  },
+}
+
+const ways = [
+  { name: 'Reads', href: '/reads/', what: 'what I write' },
+  { name: 'Grid', href: '/grid/', what: 'what I photograph' },
+  { name: 'Uses', href: '/uses/', what: 'what I work with' },
+  { name: 'Home', href: '/', what: 'where it all starts' },
+]
+---
+
+<Layout seo={seo}>
+  <meta slot="head" name="robots" content="noindex" />
+
+  <main id="main" tabindex="-1">
+    <div class="grid grid-cols-12 gap-4">
+      <section class="panel tone-flip intro col-span-full lg:col-span-4">
+        <div>
+          <p class="kicker mb-3">Error 404</p>
+          <h1 class="title">
+            Lost? <br />
+            So are we.
+          </h1>
+        </div>
+        <div>
+          <p>
+            There is no page at this address. Maybe it moved, maybe it never
+            existed. The robot doesn't know either. But these ways lead
+            somewhere:
+          </p>
+          <ul class="mt-4" role="list">
+            {ways.map(({ name, href, what }) => (
+              <li class="flex items-baseline justify-between gap-4">
+                <a class="go focus-ring" href={href}>
+                  {name} <span aria-hidden="true">→</span>
+                </a>
+                <span class="text-sm">{what}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Tile
+        tone="slate"
+        class="col-span-full min-h-[14rem] sm:min-h-[24rem] lg:col-span-8 lg:min-h-[36rem]"
+      >
+        <DayNightPicture
+          slot="cover"
+          day={imageDay}
+          night={imageNight}
+          alt="Layered paper illustration of Flori and a small cardboard robot in the hills, looking up at a signpost that points to Reads, Grid and Uses"
+        />
+      </Tile>
+    </div>
+  </main>
+</Layout>

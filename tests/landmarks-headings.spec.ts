@@ -141,7 +141,7 @@ for (const route of ROUTES) {
       const path = await gotoRoute(page, route)
       const outline = await readOutline(page)
 
-      if (!route.chrome) {
+      if (!route.chrome || route.unlisted) {
         expect(outline.ariaCurrent).toEqual([])
         return
       }
