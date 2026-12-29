@@ -37,7 +37,7 @@ Pulling the new image added hundreds of MB of files owned by 1001. The Docker da
 
 Removing the new image brought the account back down to 4652 MB.
 
-1000 and 1001 are the usual picks in Dockerfiles (`node` is UID 1000 in the official Node images), and many Linux distributions hand out regular user IDs starting at 1000. On a host with real user accounts, a collision is easy.
+1000 and 1001 are the usual picks in Dockerfiles (`node` is UID 1000 in the official Node images, and so is the `bun` user in my [Bun Dockerfile](/reads/running-bun-with-docker/)), and many Linux distributions hand out regular user IDs starting at 1000. On a host with real user accounts, a collision is easy.
 
 ## How to Spot It
 

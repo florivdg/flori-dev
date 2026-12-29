@@ -73,6 +73,8 @@ ENTRYPOINT [ "bun", "run", "./dist/index.js" ]
 
 <Note>**🔥 Hot Tip:** If your build step needs packages that aren't available in Alpine, you can use another distro like Ubuntu to build it and then deploy it with Alpine.</Note>
 
+**Update:** `USER bun` is UID 1000 on the host, too. That can bite you: [Your Container User Is a Real User on the Host](/reads/container-uids-are-host-uids/).
+
 ## Bun and Shebangs
 
 As the [docs](https://bun.sh/docs/cli/bunx#shebangs) say, `bun` and `bunx` both respect shebangs. This means that scripts that use `#!/usr/bin/env node`, for example, will run in Node and not in Bun.
