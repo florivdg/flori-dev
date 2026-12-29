@@ -1,25 +1,18 @@
 ---
-import { getCollection } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
 import type { SEOData } from '../../types/SEO'
 import BasicLayout from '../../layouts/Basic.astro'
 import GridImage from '../../components/grid/GridImage.astro'
+import { getPhotos } from '../../utils/collections'
 
 export async function getStaticPaths() {
-  const gridEntries = await getCollection('grid')
-  const sortedEntries = gridEntries.sort((a, b) => {
-    const dateComparison = b.data.date.getTime() - a.data.date.getTime()
-    if (dateComparison === 0) {
-      return b.id.localeCompare(a.id)
-    }
-    return dateComparison
-  })
+  const photos = await getPhotos()
 
-  return sortedEntries.map((entry, i) => {
+  return photos.map((entry, i) => {
     const props = {
       entry,
-      prev: sortedEntries[i - 1],
-      next: sortedEntries[i + 1],
+      prev: photos[i - 1],
+      next: photos[i + 1],
     }
 
     return {

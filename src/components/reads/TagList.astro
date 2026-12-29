@@ -6,14 +6,22 @@ interface Props {
 const { tags } = Astro.props
 ---
 
-<ul class="flex-cols flex flex-wrap gap-2">
-  {
-    tags
-      .sort((a, b) => a.localeCompare(b))
-      .map((tag) => (
-        <li class="inline-block -rotate-1 -skew-x-3 rounded-full bg-gradient-to-tr from-pink-500 to-blue-500 px-2.5 py-1 font-mono text-xs font-semibold text-white">
-          #{tag.replaceAll(' ', '')}
-        </li>
-      ))
-  }
+<ul class="kicker" aria-label="Tags">
+  {tags
+    .toSorted((a, b) => a.localeCompare(b))
+    .map((tag) => (
+      <>
+        <li>{tag}</li>{' '}
+      </>
+    ))}
 </ul>
+
+<style>
+  li {
+    display: inline;
+  }
+  li:not(:last-child)::after {
+    content: ' ·';
+    content: ' ·' / '';
+  }
+</style>

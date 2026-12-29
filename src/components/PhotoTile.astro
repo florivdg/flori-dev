@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Tile from './Tile.astro'
+
+interface Props {
+  entry: CollectionEntry<'grid'>
+  tone: 'lavender' | 'slate' | 'taupe'
+  as?: 'h2' | 'h3'
+  big?: boolean
+  priority?: boolean
+  class?: string
+  sizes?: string
+}
+
+const { entry, as: Heading = 'h3', big, ...tile } = Astro.props
+const { title, location, image, alt } = entry.data
+---
+
+<Tile {...tile} href={`/grid/${entry.id}/`} image={image} alt={alt}>
+  <Heading
+    class:list={['subheading', big ? 'text-2xl' : 'text-base sm:text-xl']}
+  >
+    {title}
+  </Heading>
+  {location && <p slot="more">{location}</p>}
+</Tile>

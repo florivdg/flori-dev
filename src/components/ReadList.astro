@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  entries: CollectionEntry<'reads'>[]
+  /** Leave the year out where a heading already gives it. */
+  dates?: 'month' | 'day'
+}
+
+const { entries, dates = 'month' } = Astro.props
+const format = new Intl.DateTimeFormat(
+  'en-US',
+  dates === 'day'
+    ? { month: 'short', day: 'numeric' }
+    : { month: 'short', year: 'numeric' },
+)
+---
+
+<ul role="list">
+  {entries.map(({ id, data }) => (
+    <li data-tags={JSON.stringify(data.tags.map((t) => t.toLowerCase()))}>
+      <time datetime={data.pubDate.toISOString()}>
+        {format.format(data.pubDate)}
+      </time>
+      <h3>
+        <a class="focus-ring" href={`/reads/${id}/`}>
+          {data.title}
+        </a>
+      </h3>
+      <p class="tags">{data.tags.slice(0, 3).join(' · ')}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    margin-block: -1rem;
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) auto;
+    gap: 0.125rem 1.5rem;
+    align-items: baseline;
+    padding-block: 1rem;
+  }
+  li:not([hidden]) ~ li {
+    border-top: 1px solid var(--line);
+  }
+  li[hidden] {
+    display: none;
+  }
+  time,
+  .tags {
+    color: var(--soft);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  h3 {
+    font: 700 1.1875rem/1.25 var(--font-space-grotesk);
+    letter-spacing: -0.02em;
+  }
+  a {
+    border-radius: 0.375rem;
+  }
+  /* The whole row is the target, the title alone is the name. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  li:hover a {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (width < 64rem) {
+    li {
+      grid-template-columns: 5rem minmax(0, 1fr);
+    }
+    .tags {
+      grid-column: 2;
+    }
+  }
+  @media (width < 40rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tags {
+      grid-column: 1;
+    }
+  }
+</style>

@@ -17,10 +17,11 @@ export interface RouteSpec {
   ready?: (page: Page) => Promise<void>
 }
 
+/** The newest photo: the large tile that opens /grid/, above the gallery. */
 export const firstGridDetail = async (page: Page) => {
   await page.goto('/grid/')
   const href = await page
-    .locator('a[data-grid-link]')
+    .locator('main a[href^="/grid/"]')
     .first()
     .getAttribute('href')
   if (!href) throw new Error('no photo links on /grid/')

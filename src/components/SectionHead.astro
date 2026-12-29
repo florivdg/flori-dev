@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string
+  href?: string
+  link?: string
+}
+
+const { title, href, link } = Astro.props
+---
+
+<div class="flex flex-wrap items-baseline justify-between gap-x-8 px-1 pt-[clamp(2.5rem,5vw,4.5rem)] pb-1">
+  <h2 class="heading">{title}</h2>
+  {href && (
+    <a class="go focus-ring text-accent" href={href}>
+      {link} <span aria-hidden="true">→</span>
+    </a>
+  )}
+</div>

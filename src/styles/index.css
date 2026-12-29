@@ -1,61 +1,69 @@
 @import './tailwind.css';
 
-@font-face {
-  font-family: 'Mona Sans';
-  src:
-    url('/fonts/Mona-Sans.woff2') format('woff2 supports variations'),
-    url('/fonts/Mona-Sans.woff2') format('woff2-variations');
-  font-display: swap;
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
-  font-style: oblique -11deg 0deg;
+/*
+ * The palette of flori.cloud. Lavender, slate and taupe tiles look the same in
+ * both modes; `--flip` is the pair that trades places, so the loudest tile is
+ * always the opposite of the page behind it.
+ */
+:root {
+  color-scheme: light dark;
+
+  --raven: #17313e;
+  --night: #0f232d;
+  --slate: #415e72;
+  --lavender: #c5b0cd;
+  --taupe: #d2c1b6;
+  --peach: #f3e2d4;
+
+  --ground: light-dark(var(--peach), var(--raven));
+  --ink: light-dark(var(--raven), var(--peach));
+  --soft: light-dark(var(--slate), var(--taupe));
+  --accent: light-dark(#655680, var(--lavender));
+  --flip: light-dark(var(--raven), var(--peach));
+  --flip-ink: light-dark(var(--peach), var(--raven));
+  --flip-soft: light-dark(var(--taupe), var(--slate));
+  --line: light-dark(rgb(23 49 62 / 0.25), rgb(243 226 212 / 0.3));
+  --sheet: light-dark(rgb(255 250 245 / 0.6), rgb(243 226 212 / 0.07));
 }
 
-@font-face {
-  font-family: 'Monaspace Neon';
-  src:
-    url('/fonts/Monaspace-Neon.woff2') format('woff2 support variations'),
-    url('/fonts/Monaspace-Neon.woff2') format('woff2-variations');
-  font-display: swap;
-  font-weight: 200 800;
-  font-stretch: 100% 125%;
-  font-style: oblique -11deg 0deg;
+/* Photo pages are dark whatever the OS says. */
+.dark {
+  color-scheme: dark;
 }
 
 /*
- * Focus indicator: dual-tone core + brand halo.
+ * Focus indicator: dual-tone core + soft halo.
  *
  * The core is two adjacent 2px rings, one light and one dark. Whatever sits
- * behind the indicator — page background, gradient button, arbitrary photo —
- * at least one of the two bands clears 3:1 non-text contrast against it, so
- * the indicator never disappears. `--focus-core-in` sits against the element,
+ * behind the indicator — page background, coloured tile, arbitrary photo — at
+ * least one of the two bands clears 3:1 non-text contrast against it, so the
+ * indicator never disappears. `--focus-core-in` sits against the element,
  * `--focus-core-out` faces the page, and the two swap in dark mode so the
  * outermost band always reads against the page background.
  *
- * The brand halo is two offset, blurred glows — pink toward the bottom-left,
- * blue toward the top-right — which echoes the site's `to-tr` pink→blue
- * gradient without needing a gradient-painted pseudo element.
+ * Spelled out per mode instead of with `light-dark()`, because the test suite
+ * reads the raw values.
  */
 :root {
-  --focus-core-in: #ffffff;
-  --focus-core-out: #0f172a;
-  --focus-halo-from: rgb(236 72 153 / 0.5);
-  --focus-halo-to: rgb(59 130 246 / 0.5);
+  --focus-core-in: #fffaf5;
+  --focus-core-out: #17313e;
+  --focus-halo-from: rgb(101 86 128 / 0.45);
+  --focus-halo-to: rgb(65 94 114 / 0.45);
 }
 
 :where(.dark, .dark *) {
-  --focus-core-in: #0b1220;
-  --focus-core-out: #f8fafc;
-  --focus-halo-from: rgb(244 114 182 / 0.55);
-  --focus-halo-to: rgb(56 189 248 / 0.55);
+  --focus-core-in: #0f232d;
+  --focus-core-out: #f3e2d4;
+  --focus-halo-from: rgb(197 176 205 / 0.5);
+  --focus-halo-to: rgb(210 193 182 / 0.5);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --focus-core-in: #0b1220;
-    --focus-core-out: #f8fafc;
-    --focus-halo-from: rgb(244 114 182 / 0.55);
-    --focus-halo-to: rgb(56 189 248 / 0.55);
+    --focus-core-in: #0f232d;
+    --focus-core-out: #f3e2d4;
+    --focus-halo-from: rgb(197 176 205 / 0.5);
+    --focus-halo-to: rgb(210 193 182 / 0.5);
   }
 }
 
@@ -102,8 +110,8 @@
   /*
    * Outer ring. Built from box-shadow rather than a pseudo element because an
    * element's own `overflow: hidden` clips its pseudo elements but never its
-   * own box-shadow or outline — the bento tiles in LatestSection.astro carry
-   * `overflow-hidden` on the very element that gets the ring.
+   * own box-shadow or outline — the tiles in Tile.astro carry
+   * `overflow: hidden` on the very element that gets the ring.
    */
   .focus-ring:focus-visible {
     --focus-shadow-from:
@@ -119,8 +127,8 @@
   }
 
   /*
-   * Inset ring for tightly packed controls (`.image-grid-button`, the skewed
-   * nav pill whose `<ul>` clips with `overflow-hidden`). Inset shadows are
+   * Inset ring for tightly packed controls (`.image-grid-button`, the nav
+   * pill whose `<ul>` clips with `overflow-hidden`). Inset shadows are
    * painted inside the border box, so an ancestor's clip can never remove them.
    */
   .focus-ring-inset:focus-visible {
@@ -198,52 +206,225 @@
   }
 }
 
-.highlight {
-  @apply inline-block -rotate-1 -skew-x-3 rounded bg-gradient-to-tr from-pink-500 to-blue-500 px-1.5 text-white;
+@layer base {
+  html {
+    /* Keep what gets focused or jumped to clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: clip;
+    background: var(--ground);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  :where(a, button, select, summary):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  p,
+  figcaption {
+    text-wrap: pretty;
+  }
 }
 
-.slanted {
-  font-variation-settings: 'slnt' -8;
-  font-synthesis: none;
-}
+@layer components {
+  /* Type. Space Grotesk, set big and tight. */
+  .title,
+  .heading,
+  .subheading {
+    font-family: var(--font-space-grotesk);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .title {
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .heading {
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  .subheading {
+    font-size: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .kicker {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
 
-.link {
-  @apply underline hover:no-underline;
-}
+  /* The bold text link that leads somewhere else. */
+  .go {
+    display: inline-block;
+    padding-block: 0.6rem;
+    border-radius: 0.375rem;
+    font: 700 1.125rem/1.2 var(--font-space-grotesk);
+    letter-spacing: -0.01em;
+  }
+  .go:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
 
-.fancy-list {
-  @apply list-none pl-3 sm:pl-6;
+  .link {
+    border-radius: 0.25rem;
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
 
-  & li {
-    @apply relative;
+  /* Coloured surfaces, shared by panels and picture tiles. */
+  .tone-lavender {
+    background: var(--lavender);
+    color: var(--raven);
+  }
+  .tone-slate {
+    background: var(--slate);
+    color: var(--peach);
+  }
+  .tone-taupe {
+    background: var(--taupe);
+    color: var(--raven);
+  }
+  .tone-flip {
+    background: var(--flip);
+    color: var(--flip-ink);
+  }
+  .tone-sheet {
+    background: var(--sheet);
+  }
+
+  .panel {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-radius: 2rem;
+  }
+
+  /* The opening panel of an inner page: title at the top, text at the bottom. */
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  /* Things that lie on the page like stickers on a laptop. */
+  .stickers {
+    display: flex;
+  }
+  .stickers > * {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    rotate: -9deg;
+    border-radius: 30%;
+    background: #fff6e8;
+    box-shadow: 0 0.5rem 1rem -0.5rem rgb(23 49 62 / 0.5);
+  }
+  .stickers > :nth-child(2) {
+    margin: 0.6rem 0 0 -0.5rem;
+    rotate: 5deg;
+  }
+  .stickers > :nth-child(3) {
+    margin: -0.4rem 0 0 -0.4rem;
+    rotate: 12deg;
+  }
+  .stickers :is(svg, img) {
+    width: 58%;
+    height: 58%;
+  }
+  .stickers .full :is(svg, img) {
+    width: 86%;
+    height: 86%;
+  }
+  @media (width < 40rem) {
+    .stickers > * {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+  }
+
+  .fancy-list li {
+    position: relative;
+    padding-left: 1.125rem;
 
     /* `li::before`, NOT `li ::before`: a bare `::before` in nested CSS compiles
        to a descendant selector and would paint the bullet on every descendant
        (`a`, `strong`, …) instead of the list item itself. */
     &::before {
       content: '';
-      @apply absolute top-2.5 -left-3 inline-block h-2 w-1.5 -rotate-1 -skew-x-6 rounded-[1px] bg-gradient-to-tr from-slate-400 to-slate-500 leading-none;
+      position: absolute;
+      top: 0.6rem;
+      left: 0;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.55;
     }
+  }
+
+  /*
+   * Deliberately carries no `outline` declaration of its own: every consumer
+   * pairs the class with `.focus-ring-inset`, whose forced-colors fallback is
+   * an outline that must not be overridden here.
+   */
+  .image-grid-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border-radius: 1rem;
+    background: rgb(15 35 45 / 0.8);
+    color: var(--peach);
+    backdrop-filter: blur(8px);
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .image-grid-button:hover,
+  .image-grid-button.active {
+    background: var(--peach);
+    color: var(--raven);
   }
 }
 
-.prose-flori :where(h1, h2, h3, h4, h5, h6) {
-  text-wrap: balance;
-}
-
 /*
- * Deliberately carries no `outline` declaration of its own. This rule is
- * unlayered, so any outline it emitted — `focus:outline-none` used to be in the
- * list below — would beat the layered `@media (forced-colors: active)` fallback
- * above regardless of specificity and leave these controls with no indicator at
- * all in Windows High Contrast. Every consumer pairs the class with
- * `.focus-ring-inset`, whose layered `outline: none` already suppresses the UA
- * outline in normal mode.
+ * Pages cross-fade into each other, and an article's tile grows into the
+ * artwork on its page. Plain CSS: browsers without cross-document view
+ * transitions just navigate.
  */
-.image-grid-button {
-  @apply flex h-10 w-10 -rotate-[0.1deg] -skew-x-[0.5deg] items-center justify-center rounded-lg bg-slate-300/50 text-center backdrop-blur transition-all duration-150 hover:scale-105 hover:motion-safe:-rotate-2 dark:bg-slate-700/80;
-
-  &.active {
-    @apply bg-slate-800/80 text-slate-100 dark:bg-slate-200/80 dark:text-slate-700;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(.art) {
+    overflow: clip;
+    border-radius: 2rem;
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  ::view-transition-old(.art),
+  ::view-transition-new(.art) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }

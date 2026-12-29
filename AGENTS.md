@@ -32,6 +32,17 @@ required so the `remarkExternalLinks` remark plugin and the rehype-based
 Expressive Code integration keep working — don't remove it without porting those
 plugins to Sätteri MDAST/HAST equivalents.
 
+### Article Covers
+
+An article's cover lives in its frontmatter (`image.src`, `image.alt` and the
+optional `image.caption`). The article page renders it next to the title, so
+don't repeat it as the first `<Image>` in the MDX body.
+
+### Whitespace in `.astro` Files
+
+Astro 7 collapses whitespace like JSX: a line break before or after an inline
+element is dropped. Write `{' '}` where a space has to survive.
+
 ## Editing Guidelines
 
 For TypeScript changes, run `bun run astro check` to verify type correctness. For Vue.js components run `bunx vue-tsc --noEmit` to check for type errors.

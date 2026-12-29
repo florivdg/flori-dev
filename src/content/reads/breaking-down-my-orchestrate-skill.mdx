@@ -6,20 +6,12 @@ image:
   {
     src: '../../assets/reads/breaking-down-my-orchestrate-skill.jpg',
     alt: 'A developer seen from behind stands on a glowing orange platform, raising a conductor baton. Around them, six friendly robots in different shapes and colors work on floating code panels connected to the developer by glowing blue lines. In the bottom right corner, a hooded orange figure inspects code through a magnifying glass.',
+    caption: "Everyone gets a part to play. The grumpy one with the magnifying glass is from a different vendor, and that's on purpose.",
   }
 tags: ['AI', 'Agents', 'Claude', 'Codex', 'Software Development']
 ---
 
-import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/breaking-down-my-orchestrate-skill.jpg'
-
-<Image
-  src={coverImage}
-  alt="A developer seen from behind stands on a glowing orange platform, raising a conductor baton. Around them, six friendly robots in different shapes and colors work on floating code panels connected to the developer by glowing blue lines. In the bottom right corner, a hooded orange figure inspects code through a magnifying glass."
-  caption="Everyone gets a part to play. The grumpy one with the magnifying glass is from a different vendor, and that's on purpose."
-  lazy={false}
-/>
 
 For a while, my Claude Code sessions all followed the same script. I'd describe a task and Claude would build it. I'd ask it to review its own work, and it would find two small things and tell me everything looked great. Then commit, push, open a merge request, and read the diff myself, where I'd find the thing nobody caught.
 

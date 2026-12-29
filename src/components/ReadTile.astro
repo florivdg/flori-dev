@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Tile from './Tile.astro'
+import { formatDate } from '../utils/formatters'
+
+interface Props {
+  entry: CollectionEntry<'reads'>
+  tone: 'lavender' | 'slate' | 'taupe'
+  as?: 'h2' | 'h3'
+  big?: boolean
+  priority?: boolean
+  class?: string
+  sizes?: string
+}
+
+const { entry, as: Heading = 'h3', big, ...tile } = Astro.props
+const { title, description, pubDate, image } = entry.data
+---
+
+<Tile
+  {...tile}
+  href={`/reads/${entry.id}/`}
+  image={image?.src}
+  transition:name={`read-${entry.id}`}
+  transition:animate="initial"
+  stack
+>
+  <time class="text-[0.8125rem] font-semibold" datetime={pubDate.toISOString()}>
+    {formatDate(pubDate)}
+  </time>
+  <Heading class:list={['subheading', big ? 'text-2xl' : 'text-xl']}>
+    {title}
+  </Heading>
+  <p slot="more">{description}</p>
+</Tile>

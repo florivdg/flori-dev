@@ -13,9 +13,38 @@ const { seo } = Astro.props
 ---
 
 <Basic seo={seo}>
-  <Header />
+  <slot name="head" slot="head" />
+  <div class="page">
+    <Header />
 
-  <slot />
+    <slot />
 
-  <Footer />
+    <Footer />
+  </div>
 </Basic>
+
+<style is:global>
+  .page {
+    display: flex;
+    flex-direction: column;
+    max-width: 80.5rem;
+    min-height: 100vh;
+    margin-inline: auto;
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  /* Every page is a stack of rows, one gap apart. */
+  .page > main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1rem;
+  }
+
+  @media (width < 40rem) {
+    .page {
+      padding: 0 1rem 1rem;
+    }
+  }
+</style>

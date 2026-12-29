@@ -10,13 +10,9 @@ image:
 tags: ['Supabase', 'Traefik', 'Reverse Proxy', 'VPS']
 ---
 
-import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/supabase-self-host-docker-traefik-reverse-proxy.jpg'
 
 Self-hosting **Supabase** is challenging enough on its own, but when it comes to **running it behind a reverse proxy**, things can get even trickier. In this guide, I’ll walk you through setting up Supabase with Docker and **Traefik** as a reverse proxy on a Hetzner Cloud VPS. (If you’re curious, I previously shared a [guide using Caddy](/reads/supabase-self-host-docker-caddy-reverse-proxy/)—but this time we’re taking a deep dive with Traefik.)
-
-<Image src={coverImage} alt="" caption="" lazy={false} />
 
 ## The Approach
 

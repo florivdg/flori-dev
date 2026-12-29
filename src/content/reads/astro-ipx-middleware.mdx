@@ -6,22 +6,15 @@ image:
   {
     src: '../../assets/reads/astro-ipx-middleware.jpg',
     alt: 'Neon-styled illustration depicting the concept of image optimization: a single image icon on the left, flowing through Astro and UnJS logos in the middle, branching out into multiple optimized image icons on the right, representing the integration of the ipx image proxy as Astro middleware.',
+    caption: "Dynamic image optimization with ipx middleware and Astro's Image Service API.",
   }
 tags: ['Astro', 'ipx', 'Middleware', 'UnJS', 'Images']
 ---
 
 import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/astro-ipx-middleware.jpg'
 
 While Astro is awesome when it comes to build responsive images for static sites at built time, it lacks the flexibility needed for dynamic image processing in a SSR (server-side rendering) context. This is where [ipx](https://unjs.io/packages/ipx) comes in handy, providing a powerful image proxy that can be integrated as a middleware into your Astro project.
-
-<Image
-  src={coverImage}
-  alt="Neon-styled illustration depicting the concept of image optimization: a single image icon on the left, flowing through Astro and UnJS logos in the middle, branching out into multiple optimized image icons on the right, representing the integration of the ipx image proxy as Astro middleware."
-  caption="Dynamic image optimization with ipx middleware and Astro's Image Service API."
-  lazy={false}
-/>
 
 ## The Problem: Image Optimization at Runtime
 

@@ -6,23 +6,14 @@ image:
   {
     src: '../../assets/reads/python_meets_camera_exif_data.jpg',
     alt: "A vividly colored blue snake with orange accents is coiled around a black camera amidst a dense jungle setting. The leaves surrounding the scene are dark with light blue highlights. The snake's scales are detailed and it has a focused gaze directed towards the camera lens, which is reflecting a warm orange light.",
+    caption: 'Where Code Meets Camera: Python Extracts the Story Behind Every Shot as GPT-4 Vision Crafts the Narrative',
   }
 tags: ['python', 'exif', 'gpt-4v', 'photography']
 ---
 
-import Image from '../../components/reads/Image.astro'
-import coverImage from '../../assets/reads/python_meets_camera_exif_data.jpg'
-
 Recently, I launched a [new section](/grid/) on my website to showcase some of my favorite photos taken during my travels, family events, and other occasions.
 
 When posting these photos to Instagram, I found it quite cumbersome to manually extract the EXIF metadata. So, I wanted to automate this process for my own website. I aimed not only to generate good alt text for the images but also to come up with titles and tags for the photos. Let's let AI do the heavy lifting.
-
-<Image
-  src={coverImage}
-  alt="A vividly colored blue snake with orange accents is coiled around a black camera amidst a dense jungle setting. The leaves surrounding the scene are dark with light blue highlights. The snake's scales are detailed and it has a focused gaze directed towards the camera lens, which is reflecting a warm orange light."
-  caption="Where Code Meets Camera: Python Extracts the Story Behind Every Shot as GPT-4 Vision Crafts the Narrative"
-  lazy={false}
-/>
 
 ## Extracting EXIF Metadata
 

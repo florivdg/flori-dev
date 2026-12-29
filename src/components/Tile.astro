@@ -1,0 +1,294 @@
+---
+/**
+ * A picture tile: cover image, a soft light under the pointer, and a bar that
+ * holds the title. Details in the `more` slot open on hover and on focus; on
+ * touch screens they are always there.
+ */
+import type { ImageMetadata } from 'astro'
+import { Picture } from 'astro:assets'
+
+interface Props {
+  tone: 'lavender' | 'slate' | 'taupe' | 'flip'
+  image?: ImageMetadata
+  alt?: string
+  /** Makes the whole tile one link. */
+  href?: string
+  /** How wide the tile gets, as an `<img sizes>` value. */
+  sizes?: string
+  /** Which part of the image the crop keeps, e.g. `50% 25%`. */
+  position?: string
+  /** The page's largest picture above the fold: load it first. */
+  priority?: boolean
+  /** On touch screens, put the text below the picture instead of over it. */
+  stack?: boolean
+  /** Set by `transition:name`: tiles that share a name grow into each other
+   * when the page changes. */
+  'data-astro-transition-scope'?: string
+  class?: string
+  id?: string
+}
+
+const {
+  tone,
+  image,
+  alt = '',
+  href,
+  sizes = '(min-width: 40rem) 41rem, calc(100vw - 2rem)',
+  position,
+  priority = false,
+  stack = false,
+  'data-astro-transition-scope': transitionScope,
+  class: className,
+  id,
+} = Astro.props
+
+const Root = href ? 'a' : 'div'
+---
+
+<Root
+  id={id}
+  href={href}
+  class:list={[
+    'tile',
+    `tone-${tone}`,
+    { 'focus-ring': href, stack, art: transitionScope },
+    className,
+  ]}
+  data-astro-transition-scope={transitionScope}
+  data-tilt
+>
+  <slot name="cover">
+    {image && (
+      <Picture
+        class="cover"
+        src={image}
+        alt={alt}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[480, 720, 960, 1320]}
+        sizes={sizes}
+        priority={priority}
+        style={position && `object-position: ${position}`}
+      />
+    )}
+  </slot>
+  <span class="sheen"></span>
+  {Astro.slots.has('default') && (
+    <div class="bar">
+      <slot />
+      {Astro.slots.has('more') && (
+        <div class="more">
+          <div>
+            <slot name="more" />
+          </div>
+        </div>
+      )}
+    </div>
+  )}
+</Root>
+
+<style>
+  .tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    min-width: 0;
+    border-radius: 2rem;
+    /* Set by the script below while the pointer is over the tile. */
+    transform: perspective(56rem) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+  }
+  .art {
+    view-transition-class: art;
+  }
+
+  .tile :global(.cover) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Moved by transform alone, so following the pointer repaints nothing. It
+     sits below the bar, so the text keeps its contrast. */
+  .sheen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 140%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(243 226 212 / 0.35),
+      transparent
+    );
+    translate: calc(var(--sheen-x, 0px) - 50%) calc(var(--sheen-y, 0px) - 50%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .bar {
+    position: absolute;
+    inset: auto 0.75rem 0.75rem;
+    z-index: 1;
+    padding: 0.75rem 1rem 0.875rem;
+    border-radius: 1.375rem;
+    background: inherit;
+  }
+  .tone-lavender > .bar {
+    background: var(--lavender);
+  }
+  .tone-slate > .bar {
+    background: var(--slate);
+  }
+  .tone-taupe > .bar {
+    background: var(--taupe);
+  }
+  .tone-flip > .bar {
+    background: var(--flip);
+  }
+
+  /* Zero height, not `display: none`: screen readers get the details at once. */
+  .more {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .more > div {
+    overflow: hidden;
+    min-height: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .more :global(p) {
+    padding-top: 0.5rem;
+  }
+  .tile:hover .more,
+  .tile:focus-visible .more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .tile:hover {
+      z-index: 1;
+    }
+    .tile:hover:not(:focus-visible) {
+      box-shadow: 0 1.5rem 3rem -1.25rem rgb(0 0 0 / 0.55);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Settling back after the pointer leaves... */
+    .tile {
+      transition:
+        transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.4s;
+    }
+    /* ...and following it. The script sets one target per frame; this short
+       ease-out moves the tile on the compositor. */
+    .tilting {
+      transition:
+        transform 0.2s ease-out,
+        box-shadow 0.4s;
+      will-change: transform;
+    }
+    .tilting .sheen {
+      opacity: 1;
+    }
+    .sheen {
+      transition:
+        translate 0.2s ease-out,
+        opacity 0.3s;
+    }
+    .tile :global(.cover) {
+      transition: scale 0.5s;
+    }
+    a.tile:is(:hover, :focus-visible) :global(.cover) {
+      scale: 1.04;
+    }
+    .more {
+      transition:
+        grid-template-rows 0.35s,
+        opacity 0.25s;
+    }
+  }
+
+  /* Touch: nothing hides behind a hover. */
+  @media (hover: none) {
+    .more {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .stack > :global(picture) {
+      position: relative;
+      flex: 1 0 auto;
+      aspect-ratio: var(--cover-ratio, 3 / 2);
+      overflow: hidden;
+    }
+    .stack .bar {
+      position: static;
+      padding: 1rem 1.375rem 1.375rem;
+    }
+  }
+</style>
+
+<script>
+  /** How far a tile leans toward the pointer, in degrees. */
+  const MAX_TILT = 5
+
+  /* Only where there is a pointer to follow and motion is welcome. */
+  const tiltable = matchMedia(
+    '(hover: hover) and (prefers-reduced-motion: no-preference)',
+  )
+
+  for (const tile of document.querySelectorAll<HTMLElement>('[data-tilt]')) {
+    /* Measured while the tile lies flat: measuring a tilted one would feed the
+       tilt back into itself and make it shake. */
+    let box: DOMRect | undefined
+    let pointer = { x: 0, y: 0 }
+    let frame = 0
+
+    const settle = () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+      box = undefined
+      tile.classList.remove('tilting')
+      tile.style.removeProperty('--tilt-x')
+      tile.style.removeProperty('--tilt-y')
+      removeEventListener('scroll', settle)
+    }
+
+    const lean = () => {
+      frame = 0
+      if (!box) return
+      const x = Math.min(Math.max((pointer.x - box.left) / box.width, 0), 1)
+      const y = Math.min(Math.max((pointer.y - box.top) / box.height, 0), 1)
+      tile.style.setProperty('--tilt-y', `${(x - 0.5) * 2 * MAX_TILT}deg`)
+      tile.style.setProperty('--tilt-x', `${(0.5 - y) * 2 * MAX_TILT}deg`)
+      tile.style.setProperty('--sheen-x', `${x * box.width}px`)
+      tile.style.setProperty('--sheen-y', `${y * box.height}px`)
+      tile.classList.add('tilting')
+    }
+
+    tile.addEventListener('pointerenter', () => {
+      if (!tiltable.matches) return
+      box = tile.getBoundingClientRect()
+      addEventListener('scroll', settle, { passive: true })
+    })
+    tile.addEventListener('pointermove', (event) => {
+      if (!box) return
+      pointer = { x: event.clientX, y: event.clientY }
+      /* One update per frame, however many pointer events arrive in it. */
+      frame ||= requestAnimationFrame(lean)
+    })
+    tile.addEventListener('pointerleave', settle)
+  }
+</script>

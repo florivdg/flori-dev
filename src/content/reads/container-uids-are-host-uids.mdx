@@ -6,19 +6,10 @@ image:
   {
     src: '../../assets/reads/container-uids-are-host-uids.jpg',
     alt: 'Two doors side by side on a small platform against a dark blue grid. The left door is a blue shipping-container door with a whale sticker, bulging outward with glowing cyan layers and cardboard boxes squeezing out of its gaps and one box tumbling onto the floor. The right door is a calm wooden house door under a warm lamp. Both carry the same number plate, 1001, and a glowing line connects each door to a single shared meter between them, its needle sparking in the red.',
+    caption: 'Different doors, same number, one meter.',
   }
 tags: ['Docker', 'Linux']
 ---
-
-import Image from '../../components/reads/Image.astro'
-import coverImage from '../../assets/reads/container-uids-are-host-uids.jpg'
-
-<Image
-  src={coverImage}
-  alt="Two doors side by side on a small platform against a dark blue grid. The left door is a blue shipping-container door with a whale sticker, bulging outward with glowing cyan layers and cardboard boxes squeezing out of its gaps and one box tumbling onto the floor. The right door is a calm wooden house door under a warm lamp. Both carry the same number plate, 1001, and a glowing line connects each door to a single shared meter between them, its needle sparking in the red."
-  caption="Different doors, same number, one meter."
-  lazy={false}
-/>
 
 Today a deploy broke in a way that made no sense at first. A Node app running in Docker stopped at its first database migration with this:
 
