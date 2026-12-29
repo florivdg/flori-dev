@@ -19,7 +19,7 @@ Why do this, you ask? Because the world deserves to know!
 
 ## The macOS part
 
-I developed a tiny Swift command line application that runs as a LaunchAgent in the background. It broadcasts my default browser to a [Deno Deploy](https://deno.com/deploy) backend, which operates on the edge, distributed across various data centers [around the world](https://deno.com/deploy/docs/regions).
+I developed a tiny Swift command line application that runs as a LaunchAgent in the background. It broadcasts my default browser to a [Deno Deploy](https://deno.com/deploy) backend, which operates on the edge, distributed across various data centers around the world.
 
 ```swift
 // Get the URL of the current default browser
@@ -117,5 +117,5 @@ And there you have it! Whenever I change my default browser, the world will be i
 ## Source code
 
 Swift app: [`main.swift`](https://github.com/florivdg/Default-Browser-Watcher/blob/main/Default%20Browser%20Watcher/main.swift)  
-Deno Backend: [`browser.ts`](https://github.com/florivdg/van-der-hub/blob/main/browser.ts)  
+Deno Backend: [`browser.ts`](https://github.com/florivdg/van-der-hub/blob/main/lib/browser.ts)  
 Website: [`CurrentBrowser.vue`](https://github.com/florivdg/flori-dev/blob/main/src/components/CurrentBrowser.vue)

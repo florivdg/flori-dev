@@ -4,6 +4,17 @@
       "renovate/**": false
     }
   },
+  "headers": [
+    {
+      "source": "/slides/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/slides/ubt26-beyond-the-vibe/:path*",

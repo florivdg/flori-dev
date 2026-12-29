@@ -19,6 +19,7 @@ const seo: SEOData = {
   og: {
     type: 'website',
   },
+  noindex: true,
 }
 
 const ways = [
@@ -30,8 +31,6 @@ const ways = [
 ---
 
 <Layout seo={seo}>
-  <meta slot="head" name="robots" content="noindex" />
-
   <main id="main" tabindex="-1">
     <div class="grid grid-cols-12 gap-4">
       <section class="panel tone-flip intro col-span-full lg:col-span-4">

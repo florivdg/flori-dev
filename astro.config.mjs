@@ -2,6 +2,7 @@ import { defineConfig, fontProviders } from 'astro/config'
 import { unified } from '@astrojs/markdown-remark'
 import tailwindcss from '@tailwindcss/vite'
 import remarkExternalLinks from './src/plugins/remarkExternalLinks'
+import sitemapLastmod from './src/plugins/sitemapLastmod'
 
 // https://astro.build/config
 import vue from '@astrojs/vue'
@@ -55,7 +56,7 @@ export default defineConfig({
       },
     }),
     mdx(),
-    sitemap(),
+    sitemap({ serialize: sitemapLastmod }),
   ],
 
   // Self-hosted at build time. One variable file each, latin only, with a

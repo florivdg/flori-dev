@@ -53,6 +53,12 @@ const { seo, forceDark = false } = Astro.props
     <link rel="me" href="https://sueden.social/@florivdg" />
     <meta name="fediverse:creator" content="@florivdg@sueden.social" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="flori.dev"
+      href="/rss.xml"
+    />
     <meta name="generator" content={Astro.generator} />
     <SEO seo={seo} />
     <script

@@ -6,13 +6,14 @@ import { getReads } from '../../utils/collections'
 import type { SEOData } from '../../types/SEO'
 
 /// Page title
-const title = 'Reads'
+const title = 'Reads: Articles on Web Development and AI'
 
 /// OpenGraph meta tags data
 const seo: SEOData = {
   head: {
     title,
-    description: "This is not a blog. It's documentation!",
+    description:
+      "Articles by Florian van der Galiën on Astro, Vue.js, Supabase, Docker, and coding agents. This is not a blog. It's documentation!",
   },
   og: {
     type: 'website',
@@ -58,6 +59,13 @@ const filters = [...counts]
             are for rambling and ranting, and this is purely documentation.
             Okay, maybe there will be a little bit of rambling, but only in the
             name of thoroughness.
+          </p>
+          <p class="mt-3">
+            There is also an{' '}
+            <a class="link focus-ring" href="/rss.xml">
+              RSS feed
+            </a>
+            .
           </p>
         </div>
       </section>
