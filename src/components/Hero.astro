@@ -1,7 +1,7 @@
 ---
 import VueLogo from '../assets/stickers/vue.svg'
 import AstroLogo from '../assets/stickers/astro.svg'
-import Camera from '../assets/stickers/camera.svg'
+import Clawd from '../assets/stickers/clawd.svg'
 
 /** Left and top in percent, size in pixels. */
 const stars = [
@@ -28,7 +28,7 @@ const stars = [
     {stars.map(([left, top, size]) => (
       <i style={`left:${left}%;top:${top}%;width:${size}px;height:${size}px`} />
     ))}
-    <div class="stickers">
+    <div class="stickers" data-stickers>
       <span>
         <VueLogo />
       </span>
@@ -36,7 +36,7 @@ const stars = [
         <AstroLogo />
       </span>
       <span>
-        <Camera />
+        <Clawd class="size-[68%]" />
       </span>
     </div>
   </div>
@@ -111,6 +111,40 @@ const stars = [
       animation: glow 5s ease-out;
     }
   }
+
+  /* The stickers drift a few pixels toward the pointer, each a bit further than
+     the one before, and Clawd looks at it. The script below sets the direction. */
+  .stickers > * {
+    --drift: 2px;
+    translate: calc(var(--look-x, 0) * var(--drift))
+      calc(var(--look-y, 0) * var(--drift));
+  }
+  .stickers > :nth-child(2) {
+    --drift: 4px;
+  }
+  .stickers > :nth-child(3) {
+    --drift: 6px;
+  }
+  .stickers :global(.eyes) {
+    transform: translate(
+      calc(var(--look-x, 0) * 0.6px),
+      calc(var(--look-y, 0) * 0.6px)
+    );
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .stickers > * {
+      transition:
+        translate 0.4s ease-out,
+        scale 0.3s ease-out;
+    }
+    .stickers > :hover {
+      scale: 1.05;
+    }
+    .stickers :global(.eyes) {
+      transition: transform 0.15s ease-out;
+    }
+  }
+
   @keyframes blink {
     0%,
     40% {
@@ -127,3 +161,44 @@ const stars = [
     }
   }
 </style>
+
+<script>
+  /** From this distance on, in pixels, the stickers lean as far as they can. */
+  const REACH = 200
+
+  /* Only where there is a pointer to follow and motion is welcome. */
+  const lively = matchMedia(
+    '(hover: hover) and (prefers-reduced-motion: no-preference)',
+  )
+
+  const stickers = document.querySelector<HTMLElement>('[data-stickers]')!
+  const hero = stickers.closest('section')!
+  const clawd = stickers.lastElementChild as HTMLElement
+
+  let pointer = { x: 0, y: 0 }
+  let frame = 0
+
+  const look = () => {
+    frame = 0
+    /* Offsets leave out transforms, so the drift can't feed back into itself. */
+    const box = stickers.getBoundingClientRect()
+    const x = pointer.x - (box.left + clawd.offsetLeft + clawd.offsetWidth / 2)
+    const y = pointer.y - (box.top + clawd.offsetTop + clawd.offsetHeight / 2)
+    const distance = Math.max(Math.hypot(x, y), REACH)
+    stickers.style.setProperty('--look-x', `${x / distance}`)
+    stickers.style.setProperty('--look-y', `${y / distance}`)
+  }
+
+  hero.addEventListener('pointermove', (event) => {
+    if (!lively.matches) return
+    pointer = { x: event.clientX, y: event.clientY }
+    /* One update per frame, however many pointer events arrive in it. */
+    frame ||= requestAnimationFrame(look)
+  })
+  hero.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(frame)
+    frame = 0
+    stickers.style.removeProperty('--look-x')
+    stickers.style.removeProperty('--look-y')
+  })
+</script>
