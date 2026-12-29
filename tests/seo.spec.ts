@@ -76,3 +76,12 @@ test('the RSS feed lists the articles', async ({ page, request }) => {
   expect(feed.ok()).toBe(true)
   expect(await feed.text()).toContain('/reads/hill-climbing/</link>')
 })
+
+test('an article leads to others on the same topic', async ({ page }) => {
+  await page.goto('/reads/docker-secrets/')
+  const more = page.getByRole('region', { name: 'Keep reading' })
+  await expect(more.getByRole('listitem')).toHaveCount(3)
+  for (const row of await more.getByRole('listitem').all()) {
+    await expect(row).toHaveAttribute('data-tags', /"docker"/)
+  }
+})

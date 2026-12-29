@@ -5,7 +5,7 @@ import Layout from '../../layouts/Layout.astro'
 import ReadList from '../../components/ReadList.astro'
 import Tile from '../../components/Tile.astro'
 import TagList from '../../components/reads/TagList.astro'
-import { getReads } from '../../utils/collections'
+import { getReads, getRelated } from '../../utils/collections'
 import { formatDate } from '../../utils/formatters'
 import type { SEOData } from '../../types/SEO'
 
@@ -15,8 +15,7 @@ export async function getStaticPaths() {
     params: { id: entry.id },
     props: {
       entry,
-      /// The next older articles, or the newest ones at the end of the list.
-      more: [...reads.slice(i + 1), ...reads.slice(0, i)].slice(0, 3),
+      more: getRelated(entry, [...reads.slice(i + 1), ...reads.slice(0, i)]),
     },
   }))
 }

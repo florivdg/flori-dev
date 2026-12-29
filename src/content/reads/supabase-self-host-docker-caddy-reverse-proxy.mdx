@@ -13,6 +13,8 @@ tags: ["Supabase", "Caddy", "Reverse Proxy", "VPS"]
 
 Self-hosting **Supabase** is quite a task on its own, but when it comes to **running it behind a reverse proxy**, things can get even trickier. In this guide, I'll show you how I self-host Supabase with Docker and **Caddy** as a reverse proxy running on a Hetzner Cloud VPS.
 
+**Update:** I've since written the same guide [for Traefik](/reads/supabase-self-host-docker-traefik-reverse-proxy/), including a comparison of the two.
+
 ## The Approach
 
 The idea is to run the Supabase stack behind Caddy. This way, we can have a single entry point for all our services and let Caddy manage our SSL certificates automatically. One of the requirements is to have other services running on the same VPS, which is why we need Caddy as a reverse proxy.
@@ -22,7 +24,7 @@ Here's a high-level overview of the setup:
 1. **VPS**: We'll use a Hetzner Cloud VPS running Ubuntu with Docker.
 2. **Supabase**: This will be our backend as a service, running in a Docker Compose stack.
 3. **Caddy**: Our reverse proxy will be running in a separate Docker Compose stack. It handles SSL certificates and routes traffic to our indidual services.
-4. **App Service**: This is our custom application running also in a Docker Compose stack.
+4. **App Service**: This is our custom application running also in a Docker Compose stack. For its passwords, have a look at [Docker secrets](/reads/docker-secrets/).
 5. **Shared Network**: All services will be running on the same Docker network to communicate with each other.
 6. **Firewall**: We'll configure the firewall to only allow HTTP and HTTPS traffic going to Caddy, not the Supabase services directly.
 
