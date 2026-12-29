@@ -8,6 +8,9 @@ interface Props {
   alt: string
   width: number
   height?: number
+  /** Image widths to offer. Needs `sizes`, and replaces the 1x/2x variants. */
+  widths?: number[]
+  sizes?: string
   loading?: 'eager' | 'lazy'
   imgClass?: string
   pictureClass?: string
@@ -18,6 +21,8 @@ const {
   alt,
   width,
   height,
+  widths,
+  sizes,
   loading = 'lazy',
   imgClass,
   pictureClass,
@@ -41,7 +46,7 @@ const placeholder = await generateBlurPlaceholder(image)
   alt={alt}
   width={width}
   height={height}
-  densities={[1, 2]}
+  {...widths ? { widths, sizes } : { densities: [1, 2] }}
   formats={['webp']}
   fallbackFormat="webp"
   quality={60}
