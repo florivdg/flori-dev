@@ -8,6 +8,7 @@ import AfterHours from '../components/AfterHours.astro'
 import HotStuff from '../components/HotStuff.astro'
 import LatestSection from '../components/LatestSection.astro'
 import SectionHead from '../components/SectionHead.astro'
+import { getAuthor, getPerson, profiles } from '../utils/structuredData'
 import type { SEOData } from '../types/SEO'
 
 import Mastodon from '../assets/stickers/mastodon.svg'
@@ -16,7 +17,9 @@ import Bluesky from '../assets/stickers/bluesky.svg'
 import imageFlori from '../assets/images/flori.jpg'
 
 /// Page title
-const title = 'Hello, I am Flori ✌️'
+const title = 'Florian van der Galiën, Web Developer in Bayreuth'
+
+const site = Astro.site!
 
 /// OpenGraph meta tags data
 const seo: SEOData = {
@@ -26,16 +29,28 @@ const seo: SEOData = {
       'I’m Florian van der Galiën, a web developer working with Vue.js, Astro, and TypeScript. Explore my projects, articles on web development, and photography.',
   },
   og: {
+    title: 'Hello, I am Flori ✌️',
     type: 'website',
   },
+  structuredData: [
+    {
+      '@type': 'WebSite',
+      name: 'flori.dev',
+      alternateName: 'Florian van der Galiën',
+      url: new URL('/', site).href,
+      inLanguage: 'en',
+      publisher: getAuthor(site),
+    },
+    await getPerson(site),
+  ],
 }
 
 const socials = [
-  { name: 'Mastodon', href: 'https://sueden.social/@florivdg', Icon: Mastodon },
-  { name: 'GitHub', href: 'https://github.com/florivdg', Icon: GitHub },
+  { name: 'Mastodon', href: profiles.Mastodon, Icon: Mastodon },
+  { name: 'GitHub', href: profiles.GitHub, Icon: GitHub },
   {
     name: 'Bluesky',
-    href: 'https://bsky.app/profile/flori.dev',
+    href: profiles.Bluesky,
     Icon: Bluesky,
   },
 ]

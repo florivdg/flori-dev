@@ -12,6 +12,8 @@ const readsCollection = defineCollection({
       title: z.string(),
       description: z.string(),
       pubDate: z.date(),
+      /** Set after a real change to the content, not for a typo. */
+      updatedDate: z.date().optional(),
       draft: z.boolean().default(false),
       tags: z.array(z.string()),
       image: z

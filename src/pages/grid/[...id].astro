@@ -33,15 +33,23 @@ const { entry, prev, next } = Astro.props
 /// Page title
 const title = entry.data.title
 
+const place = entry.data.location ? `${entry.data.location}, ` : ''
+const month = entry.data.date.toLocaleDateString('en-US', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
 /// OpenGraph meta tags data
 const seo: SEOData = {
   head: {
     title,
-    description: entry.data.alt,
+    description: `Photo by Florian van der Galiën: “${title}”. ${place}${month}.`,
   },
   og: {
     image: entry.data.image,
-    type: 'article',
+    imageAlt: entry.data.alt,
+    type: 'website',
   },
 }
 ---

@@ -42,6 +42,17 @@ New covers are layered paper illustrations, drawn in code and saved as JPEG. Use
 the `paper-thumbs` skill (`.claude/skills/paper-thumbs/SKILL.md`) to draw or
 change one; the drawing for each cover is kept in its `scenes/` folder.
 
+### SEO Metadata
+
+Every page hands an `SEOData` object to its layout; `src/components/SEO.astro`
+turns it into meta tags and JSON-LD. The objects about me live in
+`src/utils/structuredData.ts`. Write a description for search results: one real
+sentence, at most about 160 characters.
+
+Set `updatedDate` in an article's frontmatter after a real change to its content
+(not for typos). It shows on the page and feeds the JSON-LD and the sitemap's
+`lastmod`.
+
 ### Whitespace in `.astro` Files
 
 Astro 7 collapses whitespace like JSX: a line break before or after an inline

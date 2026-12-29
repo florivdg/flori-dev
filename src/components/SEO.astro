@@ -1,25 +1,29 @@
 ---
 import { getImage } from 'astro:assets'
 import type { SEOData } from '../types/SEO'
+import { getAuthor } from '../utils/structuredData'
+import type { StructuredData } from '../utils/structuredData'
 
 export interface Props {
   seo: SEOData
 }
 
 const { seo } = Astro.props
-const { head, og } = seo
+const { head, og, article } = seo
 
 /// Use a fallback image if no image is provided
 import fallbackOgImage from '../../public/og-image.jpg'
 let ogImage = fallbackOgImage.src
+
+/// The size social networks expect, and the one of the fallback image
+const ogSize = { width: 1200, height: 630 }
 
 if (og.image) {
   /// Get scaled and cropped image src
   const { src } = await getImage({
     src: og.image,
     alt: og.title ?? head.title,
-    width: 1200,
-    height: 630,
+    ...ogSize,
     format: 'jpg',
     fit: 'cover',
     quality: 70,
@@ -28,6 +32,10 @@ if (og.image) {
   /// Set ogImage to the image path
   ogImage = src ?? ogImage
 }
+
+const ogImageAlt = og.image
+  ? og.imageAlt
+  : 'Hello, I am Flori. Florian van der Galiën, web developer in Bayreuth'
 
 /// Make og:image absolute, using the deploy URL if set, else the site URL
 ogImage = new URL(
@@ -44,14 +52,67 @@ const pageTitle = currentPath === '/' ? head.title : `${head.title} | flori.dev`
 
 /// Canonical URL always points at the production domain
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
+
+/// What the page is about, for search engines
+const structuredData: StructuredData[] = [...(seo.structuredData ?? [])]
+
+if (article) {
+  structuredData.push({
+    '@type': 'BlogPosting',
+    headline: head.title,
+    description: head.description,
+    image: ogImage,
+    datePublished: article.published.toISOString(),
+    dateModified: (article.modified ?? article.published).toISOString(),
+    author: getAuthor(Astro.site!),
+    keywords: article.tags,
+    inLanguage: 'en',
+    mainEntityOfPage: canonicalUrl.href,
+  })
+}
+
+/// A "<" in the data must not be able to close the script element
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': structuredData,
+}).replaceAll('<', '\\u003c')
 ---
 
 <meta name="description" content={head.description} />
 <title>{pageTitle}</title>
 <link rel="canonical" href={canonicalUrl} />
+<meta
+  name="robots"
+  content={seo.noindex ? 'noindex' : 'max-image-preview:large'}
+/>
 <meta property="og:title" content={og.title ?? head.title} />
 <meta property="og:type" content={og.type} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content={`${ogSize.width}`} />
+<meta property="og:image:height" content={`${ogSize.height}`} />
+{ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
 <meta property="og:description" content={og.description ?? head.description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+{article && (
+  <>
+    <meta
+      property="article:published_time"
+      content={article.published.toISOString()}
+    />
+    {article.modified && (
+      <meta
+        property="article:modified_time"
+        content={article.modified.toISOString()}
+      />
+    )}
+    {article.tags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
+  </>
+)}
+{structuredData.length > 0 && (
+  <script is:inline type="application/ld+json" set:html={jsonLd} />
+)}
