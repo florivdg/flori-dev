@@ -4,18 +4,24 @@
 
 @config '../../tailwind.config.cjs';
 
-@custom-variant dark {
-  &:where(.dark, .dark *) {
-    @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    @slot;
-  }
-}
+/* The colours live in index.css as plain variables, so scoped styles and Vue
+   components can use them too. */
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-monaspace-neon);
 
-@theme {
-  --font-sans: 'Mona Sans', 'sans-serif';
-  --font-mono: 'Monaspace Neon', 'monospace';
-
-  --breakpoint-xs: 425px;
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-flip: var(--flip);
+  --color-flip-ink: var(--flip-ink);
+  --color-flip-soft: var(--flip-soft);
+  --color-line: var(--line);
+  --color-sheet: var(--sheet);
+  --color-raven: var(--raven);
+  --color-night: var(--night);
+  --color-peach: var(--peach);
+  --color-taupe: var(--taupe);
 }

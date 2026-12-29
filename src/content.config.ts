@@ -18,6 +18,7 @@ const readsCollection = defineCollection({
         .object({
           src: image(),
           alt: z.string(),
+          caption: z.string().optional(),
         })
         .optional(),
     }),

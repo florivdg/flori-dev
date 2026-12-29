@@ -6,23 +6,15 @@ image:
   {
     src: '../../assets/reads/hill-climbing.jpg',
     alt: 'A sleeping developer lies in a tent at the foot of a terraced hill, lit by an orange lantern. Glowing steps with small flags climb the hill toward a dawn sky. Halfway up, a blue robot and a green robot debate over two holographic lists while a purple robot with a crown points up the path. Two small robots carry code panels up the steps, and an orange hooded robot inspects one through a magnifying glass near the top.',
+    caption: 'One step per round, decided by the one with the crown. I was asleep for most of it.',
   }
 tags: ['AI', 'Agents', 'Claude', 'Software Development']
 ---
 
-import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/hill-climbing.jpg'
 import RunTimeline from '../../components/reads/hill-climbing/RunTimeline.astro'
 import ClimbChart from '../../components/reads/hill-climbing/ClimbChart.astro'
 import TokenChart from '../../components/reads/hill-climbing/TokenChart.astro'
-
-<Image
-  src={coverImage}
-  alt="A sleeping developer lies in a tent at the foot of a terraced hill, lit by an orange lantern. Glowing steps with small flags climb the hill toward a dawn sky. Halfway up, a blue robot and a green robot debate over two holographic lists while a purple robot with a crown points up the path. Two small robots carry code panels up the steps, and an orange hooded robot inspects one through a magnifying glass near the top."
-  caption="One step per round, decided by the one with the crown. I was asleep for most of it."
-  lazy={false}
-/>
 
 WatchFox started in 2023 as a prototype at work. It snapshots websites, compares them, and has an AI explain what changed. The idea worked, but the prototype never ran on its own and never notified anyone.
 

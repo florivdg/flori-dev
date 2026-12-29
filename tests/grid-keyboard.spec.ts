@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/test'
 import { focusAsKeyboardUser } from './helpers/focus-ring'
-import { islandsHydrated } from './helpers/routes'
+import { firstGridDetail, islandsHydrated } from './helpers/routes'
 
 /**
  * Keyboard navigation of the photo grid.
@@ -182,10 +182,14 @@ test.describe('/grid/ does not hijack page scrolling', () => {
 
     /* Park the first row entirely on screen. A focus move that has to reveal an
        off-screen tile legitimately scrolls; this test is about the case where
-       nothing needs revealing. */
+       nothing needs revealing. Behind the sticky header counts as off-screen. */
     await page.evaluate(() => {
       const first = document.querySelector('a[data-grid-link]')!
-      window.scrollBy(0, first.getBoundingClientRect().top - 20)
+      const header = document.querySelector('header')!
+      window.scrollBy(
+        0,
+        first.getBoundingClientRect().top - header.offsetHeight - 40,
+      )
     })
     await page.waitForTimeout(100)
 
@@ -246,12 +250,7 @@ test.describe('photo detail arrow navigation', () => {
   })
 
   test('the boundary direction simply does nothing', async ({ page }) => {
-    await page.goto('/grid/')
-    const first = await page
-      .locator('a[data-grid-link]')
-      .first()
-      .getAttribute('href')
-    await page.goto(first!)
+    await page.goto(await firstGridDetail(page))
     await islandsHydrated(page)
 
     const before = page.url()

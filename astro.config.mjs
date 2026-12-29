@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config'
+import { defineConfig, fontProviders } from 'astro/config'
 import { unified } from '@astrojs/markdown-remark'
 import tailwindcss from '@tailwindcss/vite'
 import remarkExternalLinks from './src/plugins/remarkExternalLinks'
@@ -23,24 +23,71 @@ export default defineConfig({
   // Keep one URL per page: sitemap, internal links and canonical tags all use
   // the trailing slash, and Vercel redirects the slash-less variant.
   trailingSlash: 'always',
-  prefetch: true,
 
-  experimental: {
-    clientPrerender: true,
-  },
+  // Load a page while its link is hovered or focused. Prefetch only, no
+  // prerendering: a page that is never opened must not count as a visit.
+  prefetch: { prefetchAll: true },
 
   integrations: [
     vue(),
     expressiveCode({
+      // One dark theme: code sits on the same dark blue in light and dark mode.
+      themes: ['github-dark'],
       styleOverrides: {
-        uiFontFamily: 'Mona Sans, sans-serif',
+        uiFontFamily: 'var(--font-inter)',
         uiFontWeight: '600',
-        codeFontFamily: 'Monaspace Neon, monospace',
+        codeFontFamily: 'var(--font-monaspace-neon)',
         codeFontWeight: '450',
+        borderRadius: '1.375rem',
+        borderColor: 'transparent',
+        codeBackground: '#0f232d',
+        frames: {
+          editorTabBarBackground: '#1d3b4a',
+          editorTabBarBorderBottomColor: 'transparent',
+          editorActiveTabBackground: '#0f232d',
+          editorActiveTabIndicatorTopColor: 'transparent',
+          editorActiveTabIndicatorBottomColor: '#c5b0cd',
+          terminalBackground: '#0f232d',
+          terminalTitlebarBackground: '#1d3b4a',
+          terminalTitlebarBorderBottomColor: 'transparent',
+          shadowColor: 'transparent',
+        },
       },
     }),
     mdx(),
     sitemap(),
+  ],
+
+  // Self-hosted at build time. One variable file each, latin only, with a
+  // metric-matched fallback so the swap does not move the text.
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Space Grotesk',
+      cssVariable: '--font-space-grotesk',
+      weights: ['300 700'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Inter',
+      cssVariable: '--font-inter',
+      weights: ['100 900'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Monaspace Neon',
+      cssVariable: '--font-monaspace-neon',
+      weights: ['200 800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['ui-monospace', 'monospace'],
+    },
   ],
 
   output: 'static',

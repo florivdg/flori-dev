@@ -6,13 +6,12 @@ image:
   {
     src: '../../assets/reads/git-signing-and-multiple-identities.jpg',
     alt: 'A hand signing a digital document with a checkmark symbol, alongside two golden keys symbolizing digital security or encryption, set against a starry night background with colorful light trails.',
+    caption: 'Streamline your Git identities and commit signatures with ease using SSH.',
   }
 tags: ['Git', 'SSH', 'Signing', 'GitLab', 'GitHub']
 ---
 
-import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/git-signing-and-multiple-identities.jpg'
 
 Working with multiple Git identities—especially when balancing personal and professional repositories—can be cumbersome if not handled properly. Fortunately, Git provides straightforward ways to maintain distinct identities and securely sign commits using SSH.
 
@@ -24,13 +23,6 @@ First things first: organize your repositories clearly. Create separate director
 - `~/Projects` for personal endeavors.
 
 Ensure you also update paths in VS Code and shell aliases to reflect these directories.
-
-<Image
-  src={coverImage}
-  alt="A hand signing a digital document with a checkmark symbol, alongside two golden keys symbolizing digital security or encryption, set against a starry night background with colorful light trails."
-  caption="Streamline your Git identities and commit signatures with ease using SSH."
-  lazy={false}
-/>
 
 ## Configuring Conditional Git Identities
 

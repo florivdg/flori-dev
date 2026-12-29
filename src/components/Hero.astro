@@ -1,0 +1,129 @@
+---
+import VueLogo from '../assets/stickers/vue.svg'
+import AstroLogo from '../assets/stickers/astro.svg'
+import Camera from '../assets/stickers/camera.svg'
+
+/** Left and top in percent, size in pixels. */
+const stars = [
+  [32, 8, 3],
+  [18, 25, 4],
+  [30, 79, 3],
+  [41, 46, 3],
+  [51, 10, 4],
+  [58, 69, 3],
+  [67, 24, 3],
+  [79, 27, 4],
+  [89, 15, 3],
+  [98, 70, 3],
+  [3, 54, 3],
+]
+---
+
+<section class="panel tone-flip hero">
+  <div class="glow"></div>
+  <p class="kicker text-flip-soft">
+    Florian van der Galiën, web developer in Bayreuth
+  </p>
+  <div class="dusk" aria-hidden="true">
+    {stars.map(([left, top, size]) => (
+      <i style={`left:${left}%;top:${top}%;width:${size}px;height:${size}px`} />
+    ))}
+    <div class="stickers">
+      <span>
+        <VueLogo />
+      </span>
+      <span>
+        <AstroLogo />
+      </span>
+      <span>
+        <Camera />
+      </span>
+    </div>
+  </div>
+  <h1>
+    Hello,
+    <br />I am{' '}
+    <span class="whitespace-nowrap">
+      Flori.<span class="caret" aria-hidden="true"></span>
+    </span>
+  </h1>
+  <p class="pun">As a web developer I do a Vue things.</p>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .hero > :not(.glow) {
+    position: relative;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      130% 100% at 100% 100%,
+      light-dark(#76648f, var(--lavender)),
+      transparent 65%
+    );
+    opacity: 0.75;
+  }
+  .dusk {
+    flex: 1 0 9.5rem;
+  }
+  .dusk i {
+    position: absolute;
+    border-radius: 50%;
+    background: light-dark(var(--peach), var(--slate));
+    opacity: 0.45;
+  }
+  .stickers {
+    position: absolute;
+    right: 2%;
+    bottom: 14%;
+  }
+  h1 {
+    font: 700 clamp(2.75rem, 6.2vw, 5.5rem) / 0.98 var(--font-space-grotesk);
+    letter-spacing: -0.04em;
+  }
+  .caret {
+    display: inline-block;
+    width: 0.08em;
+    height: 0.8em;
+    margin-left: 0.06em;
+    border-radius: 0.02em;
+    background: light-dark(var(--lavender), #9c91b1);
+    vertical-align: -0.02em;
+  }
+  .pun {
+    margin-top: 1.25rem;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    font-weight: 500;
+  }
+
+  /* Both end within five seconds, so neither needs a pause button. */
+  @media (prefers-reduced-motion: no-preference) {
+    .caret {
+      animation: blink 2.4s ease-in-out 2;
+    }
+    .glow {
+      animation: glow 5s ease-out;
+    }
+  }
+  @keyframes blink {
+    0%,
+    40% {
+      opacity: 1;
+    }
+    60%,
+    90% {
+      opacity: 0;
+    }
+  }
+  @keyframes glow {
+    from {
+      opacity: 0.35;
+    }
+  }
+</style>

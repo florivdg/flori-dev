@@ -1,11 +1,8 @@
 ---
-import { getCollection } from 'astro:content'
-import Image from '../../components/reads/Image.astro'
-import TagList from '../../components/reads/TagList.astro'
+import ReadList from '../../components/ReadList.astro'
+import ReadTile from '../../components/ReadTile.astro'
 import Layout from '../../layouts/Layout.astro'
-import BoxedContent from '../../components/BoxedContent.astro'
-import FluidContent from '../../components/FluidContent.astro'
-import { formatDate } from '../../utils/formatters'
+import { getReads } from '../../utils/collections'
 import type { SEOData } from '../../types/SEO'
 
 /// Page title
@@ -22,76 +19,171 @@ const seo: SEOData = {
   },
 }
 
-const reads = (
-  await getCollection('reads', ({ data }) => {
-    return import.meta.env.PROD ? data.draft !== true : true
+const reads = await getReads()
+
+const years = Map.groupBy(reads, ({ data }) => data.pubDate.getFullYear())
+
+/// Tags worth a filter button: the ones on at least three articles. Some are
+/// written in different ways ("AI", "ai"), so count them in lower case.
+const counts = new Map<string, { label: string; count: number }>()
+for (const tag of reads.flatMap(({ data }) => data.tags)) {
+  const key = tag.toLowerCase()
+  const known = counts.get(key)
+  counts.set(key, {
+    label: known?.label ?? tag,
+    count: (known?.count ?? 0) + 1,
   })
-).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+}
+const filters = [...counts]
+  .filter(([, { count }]) => count >= 3)
+  .toSorted(([, a], [, b]) => b.count - a.count)
 ---
 
 <Layout seo={seo}>
   <main id="main" tabindex="-1">
-    <BoxedContent>
-      <h1 class="mb-6 text-4xl font-black">
-        <span class="font-light line-through" aria-hidden="true">Blog</span>
-        Reads
-      </h1>
-      <p class="mb-4 text-xl font-semibold">
-        <span class="highlight">tl;dr</span> This is not a blog. It's documentation!
-      </p>
+    <div class="grid grid-cols-12 gap-4">
+      <section class="panel tone-flip intro col-span-full lg:col-span-4">
+        <h1 class="title">
+          <span class="font-light line-through" aria-hidden="true">
+            Blog
+          </span>{' '}
+          Reads
+        </h1>
+        <div>
+          <p class="text-lg font-semibold">
+            This is not a blog. It's documentation!
+          </p>
+          <p class="mt-3">
+            Welcome to my not-a-blog. It's definitely not a blog, because blogs
+            are for rambling and ranting, and this is purely documentation.
+            Okay, maybe there will be a little bit of rambling, but only in the
+            name of thoroughness.
+          </p>
+        </div>
+      </section>
+      <ReadTile
+        entry={reads[0]}
+        tone="slate"
+        as="h2"
+        big
+        priority
+        class="col-span-full min-h-[27rem] lg:col-span-8 lg:min-h-[32rem]"
+        sizes="(min-width: 64rem) 54rem, calc(100vw - 2rem)"
+      />
+    </div>
 
-      <p class="mb-8 text-xl lg:mb-12">
-        Welcome to my not-a-blog. It's definitely not a blog, because blogs are
-        for rambling and ranting, and this is purely <span class="highlight"
-          >documentation</span
-        >. Okay, maybe there will be a little bit of rambling, but only in the
-        name of thoroughness.
-      </p>
-    </BoxedContent>
+    {/* Only useful with JavaScript, so only shown with it. */}
+    <div class="filter" role="group" aria-label="Filter by tag" data-filter>
+      <button type="button" class="focus-ring" aria-pressed="true" value="">
+        Everything <span>{reads.length}</span>
+      </button>
+      {filters.map(([value, { label, count }]) => (
+        <button
+          type="button"
+          class="focus-ring"
+          aria-pressed="false"
+          value={value}
+        >
+          {label} <span>{count}</span>
+        </button>
+      ))}
+    </div>
+    <p class="sr-only" role="status" data-filter-status></p>
 
-    <FluidContent>
-      <ul class="-mx-4 grid grid-cols-1 gap-10 sm:mx-0 lg:grid-cols-2">
-        {
-          reads.map((entry, i) => (
-            <li class="flex -rotate-[0.1deg] -skew-x-[0.5deg] rounded-lg shadow-xl shadow-slate-700/10 transition-transform duration-150 hover:motion-safe:rotate-[0.5deg] dark:shadow-slate-950/20">
-              <a
-                href={`/reads/${entry.id}/`}
-                class="group flex w-full flex-col overflow-hidden rounded-lg"
-              >
-                {entry.data.image ? (
-                  <Image
-                    src={entry.data.image?.src}
-                    alt={entry.data.image?.alt}
-                    skew={false}
-                    lazy={i >= 2}
-                  />
-                ) : undefined}
-
-                <div class="flex flex-1 flex-col bg-slate-50 p-6 transition-colors duration-150 ease-in-out group-hover:bg-slate-200 md:p-8 dark:bg-slate-700 dark:group-hover:bg-slate-900">
-                  <time
-                    datetime={entry.data.pubDate.toISOString()}
-                    class="mb-3 inline-block text-xs font-semibold text-slate-500 dark:text-slate-300"
-                  >
-                    {formatDate(entry.data.pubDate)}
-                  </time>
-
-                  <h2 class="text-3xl font-extrabold text-balance hyphens-auto">
-                    {entry.data.title}
-                  </h2>
-
-                  {entry.data.description ? (
-                    <p class="mt-6 text-xl">{entry.data.description}</p>
-                  ) : undefined}
-
-                  <div class="mt-auto pt-6">
-                    <TagList tags={entry.data.tags} />
-                  </div>
-                </div>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </FluidContent>
+    <div>
+      {[...years].map(([year, entries]) => (
+        <section class="year" data-year>
+          <h2 class="heading text-accent">{year}</h2>
+          <ReadList entries={entries} dates="day" />
+        </section>
+      ))}
+    </div>
   </main>
 </Layout>
+
+<style>
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: 1.75rem 0.5rem;
+  }
+  @media (scripting: none) {
+    .filter {
+      display: none;
+    }
+  }
+  button {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  button:not([aria-pressed='true']):hover {
+    background: var(--sheet);
+  }
+  button[aria-pressed='true'] {
+    border-color: var(--flip);
+    background: var(--flip);
+    color: var(--flip-ink);
+  }
+  button span {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+  }
+
+  .year {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .year[hidden] {
+    display: none;
+  }
+  @media (width < 64rem) {
+    .year {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+  }
+  @media (width < 40rem) {
+    .year {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+      padding-block: 1.75rem;
+    }
+  }
+</style>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-filter]')!
+  const status = document.querySelector<HTMLElement>('[data-filter-status]')!
+  const buttons = filter.querySelectorAll('button')
+  const years = document.querySelectorAll<HTMLElement>('[data-year]')
+
+  filter.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest('button')
+    if (!button) return
+
+    for (const b of buttons) b.setAttribute('aria-pressed', `${b === button}`)
+
+    let shown = 0
+    for (const year of years) {
+      let any = false
+      for (const row of year.querySelectorAll<HTMLElement>('[data-tags]')) {
+        const tags: string[] = JSON.parse(row.dataset.tags!)
+        row.hidden = button.value !== '' && !tags.includes(button.value)
+        if (!row.hidden) {
+          any = true
+          shown++
+        }
+      }
+      year.hidden = !any
+    }
+    status.textContent = `${shown} ${shown === 1 ? 'article' : 'articles'} shown`
+  })
+</script>

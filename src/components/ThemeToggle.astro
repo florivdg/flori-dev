@@ -1,0 +1,150 @@
+---
+/**
+ * Switches to the opposite of the theme on screen. The system's theme is the
+ * default and the only thing ever stored is a deviation from it, so toggling
+ * back returns to following the system.
+ *
+ * The state lives in `<meta name="color-scheme">`, which index.css maps to the
+ * CSS property. Both labels are in the markup and CSS shows the right one, so
+ * the button is correct before the script runs.
+ */
+---
+
+<button type="button" class="focus-ring-inset" data-theme-toggle>
+  <span class="when-light">
+    <span class="sr-only">Switch to dark theme</span>
+    <svg
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      width="18"
+      height="18"
+      aria-hidden="true"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+        clip-rule="evenodd"
+      />
+    </svg>
+  </span>
+  <span class="when-dark">
+    <span class="sr-only">Switch to light theme</span>
+    <svg
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      width="18"
+      height="18"
+      aria-hidden="true"
+    >
+      <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+    </svg>
+  </span>
+</button>
+
+<style>
+  button {
+    display: grid;
+    place-items: center;
+    min-height: 2.5rem;
+    padding-inline: var(--nav-gap);
+    border-radius: 99px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--sheet);
+  }
+  /* It does nothing without JavaScript. */
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+
+  .when-dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .when-light {
+      display: none;
+    }
+    .when-dark {
+      display: block;
+    }
+  }
+  :global(:root:has(> head > meta[name='color-scheme'][content='light'])) {
+    .when-light {
+      display: block;
+    }
+    .when-dark {
+      display: none;
+    }
+  }
+  :global(:root:has(> head > meta[name='color-scheme'][content='dark'])) {
+    .when-light {
+      display: none;
+    }
+    .when-dark {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  type Scheme = 'light' | 'dark'
+
+  const KEY = 'color-scheme'
+  const systemDark = matchMedia('(prefers-color-scheme: dark)')
+  const meta = document.querySelector<HTMLMetaElement>(
+    'meta[name="color-scheme"]',
+  )!
+
+  const override = () =>
+    meta.content === 'light' || meta.content === 'dark'
+      ? (meta.content as Scheme)
+      : null
+
+  const apply = (scheme: string | null) => {
+    meta.content =
+      scheme === 'light' || scheme === 'dark' ? scheme : 'light dark'
+
+    /* Browser bar colours and <picture> sources only know media queries, so
+       an override has to switch those on and off itself. */
+    for (const el of document.querySelectorAll<
+      HTMLMetaElement | HTMLSourceElement
+    >('[data-scheme]')) {
+      const own = el.dataset.scheme
+      if (!override()) el.media = `(prefers-color-scheme: ${own})`
+      else el.media = override() === own ? 'all' : 'not all'
+    }
+  }
+
+  const applyStored = () => {
+    try {
+      apply(localStorage.getItem(KEY))
+    } catch {
+      /* Storage is blocked: the override lasts until the next page. */
+    }
+  }
+
+  document
+    .querySelector('[data-theme-toggle]')!
+    .addEventListener('click', () => {
+      const system: Scheme = systemDark.matches ? 'dark' : 'light'
+      const next: Scheme = (override() ?? system) === 'dark' ? 'light' : 'dark'
+      const scheme = next === system ? null : next
+      apply(scheme)
+      try {
+        if (scheme) localStorage.setItem(KEY, scheme)
+        else localStorage.removeItem(KEY)
+      } catch {
+        /* As above. */
+      }
+    })
+
+  applyStored()
+  /* Changed in another tab, or on a page this one is returned to from. */
+  window.addEventListener('storage', applyStored)
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) applyStored()
+  })
+</script>

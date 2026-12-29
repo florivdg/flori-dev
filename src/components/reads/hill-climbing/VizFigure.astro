@@ -7,7 +7,7 @@ interface Props {
 const { title, caption } = Astro.props
 ---
 
-<figure class="viz not-prose my-10 rounded-lg border px-4 py-5 sm:px-6">
+<figure class="viz not-prose my-10 rounded-[2rem] px-5 py-6 sm:px-7">
   <figcaption class="viz-ink mb-4 text-base font-semibold text-balance">
     {title}
   </figcaption>
@@ -17,50 +17,18 @@ const { title, caption } = Astro.props
 
 <style>
   .viz {
-    --viz-surface: #ffffff;
-    --viz-border: #e4e4e7;
-    --viz-grid: #e5e7eb;
-    --viz-band: #f1f5f9;
-    --viz-ink: #0f172a;
-    --viz-ink-2: #475569;
-    --viz-muted: #64748b;
-    --viz-s1: #2a78d6;
-    --viz-s2: #eb6834;
-    --viz-s3: #1baf7a;
-    --viz-s4: #eda100;
+    --viz-surface: light-dark(#fbf3ec, #1f3a47);
+    --viz-grid: var(--line);
+    --viz-band: light-dark(#eadacd, #2b4756);
+    --viz-ink: var(--ink);
+    --viz-ink-2: var(--soft);
+    --viz-muted: var(--soft);
+    --viz-s1: light-dark(#2a78d6, #3987e5);
+    --viz-s2: light-dark(#eb6834, #d95926);
+    --viz-s3: light-dark(#1baf7a, #199e70);
+    --viz-s4: light-dark(#eda100, #c98500);
     background: var(--viz-surface);
-    border-color: var(--viz-border);
     color: var(--viz-ink-2);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .viz {
-      --viz-surface: #1f2937;
-      --viz-border: #374151;
-      --viz-grid: #374151;
-      --viz-band: #273244;
-      --viz-ink: #f1f5f9;
-      --viz-ink-2: #cbd5e1;
-      --viz-muted: #94a3b8;
-      --viz-s1: #3987e5;
-      --viz-s2: #d95926;
-      --viz-s3: #199e70;
-      --viz-s4: #c98500;
-    }
-  }
-
-  :global(.dark) .viz {
-    --viz-surface: #1f2937;
-    --viz-border: #374151;
-    --viz-grid: #374151;
-    --viz-band: #273244;
-    --viz-ink: #f1f5f9;
-    --viz-ink-2: #cbd5e1;
-    --viz-muted: #94a3b8;
-    --viz-s1: #3987e5;
-    --viz-s2: #d95926;
-    --viz-s3: #199e70;
-    --viz-s4: #c98500;
   }
 
   .viz :global(.viz-ink) {
