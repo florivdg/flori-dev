@@ -209,6 +209,7 @@ const [day, night, fallback] = await Promise.all([
           <source
             type="image/avif"
             media="(prefers-color-scheme: dark)"
+            data-scheme="dark"
             srcset={night.srcSet.attribute}
             sizes={sizes}
           />

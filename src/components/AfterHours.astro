@@ -61,8 +61,13 @@ import kontura from '../assets/stickers/kontura.png'
     font: 700 clamp(3rem, 7vw, 5.75rem) / 0.95 var(--font-space-grotesk);
     letter-spacing: -0.055em;
   }
+  /* As wide as the words: the drawing takes no part in sizing the box. */
+  .after > :first-child {
+    width: fit-content;
+  }
   h3 + svg {
-    width: min(19rem, 80%);
+    width: 0;
+    min-width: 100%;
     margin-top: 0.5rem;
   }
   .foot {

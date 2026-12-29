@@ -4,15 +4,6 @@
 
 @config '../../tailwind.config.cjs';
 
-@custom-variant dark {
-  &:where(.dark, .dark *) {
-    @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    @slot;
-  }
-}
-
 /* The colours live in index.css as plain variables, so scoped styles and Vue
    components can use them too. */
 @theme inline {

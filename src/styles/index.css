@@ -26,7 +26,16 @@
   --sheet: light-dark(rgb(255 250 245 / 0.6), rgb(243 226 212 / 0.07));
 }
 
-/* Photo pages are dark whatever the OS says. */
+/* The meta element holds the visitor's choice (ThemeToggle.astro). Without one
+   it says `light dark` and the system decides. */
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+/* Photo pages are dark whatever the OS or the visitor says. */
 .dark {
   color-scheme: dark;
 }
@@ -51,7 +60,11 @@
   --focus-halo-to: rgb(65 94 114 / 0.45);
 }
 
-:where(.dark, .dark *) {
+:where(
+  .dark,
+  .dark *,
+  :root:has(> head > meta[name='color-scheme'][content='dark'])
+) {
   --focus-core-in: #0f232d;
   --focus-core-out: #f3e2d4;
   --focus-halo-from: rgb(197 176 205 / 0.5);
@@ -59,7 +72,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
     --focus-core-in: #0f232d;
     --focus-core-out: #f3e2d4;
     --focus-halo-from: rgb(197 176 205 / 0.5);

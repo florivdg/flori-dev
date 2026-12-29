@@ -16,9 +16,12 @@ const { entry, as: Heading = 'h3', big, ...tile } = Astro.props
 const { title, location, image, alt } = entry.data
 ---
 
-<Tile {...tile} href={`/grid/${entry.id}/`} image={image} alt={alt}>
+<Tile {...tile} href={`/grid/${entry.id}/`} image={image} alt={alt} sheer>
   <Heading
-    class:list={['subheading', big ? 'text-2xl' : 'text-base sm:text-xl']}
+    class:list={[
+      'subheading',
+      big ? 'text-lg sm:text-2xl' : 'text-sm sm:text-xl',
+    ]}
   >
     {title}
   </Heading>

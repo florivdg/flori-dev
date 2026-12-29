@@ -1,4 +1,6 @@
 ---
+import ThemeToggle from './ThemeToggle.astro'
+
 /**
  * Main navigation items.
  */
@@ -24,46 +26,49 @@ const currentPath = Astro.url.pathname
     <span class="tld">dev</span>
   </a>
 
-  <nav aria-label="Primary">
-    <ul>
-      {navItems.map((item) => {
-        const isActive =
-          item.href === '/'
-            ? currentPath === item.href
-            : currentPath.startsWith(item.href)
-        return (
-          <li>
-            <a
-              class="focus-ring-inset"
-              href={item.href}
-              aria-current={isActive ? 'page' : undefined}
-            >
-              {item.href === '/' ? (
-                <>
-                  <span class="sr-only">Go to home</span>
-                  <svg
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    width="18"
-                    height="18"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M9.293 2.293a1 1 0 011.414 0l7 7A1 1 0 0117 11h-1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-3a1 1 0 00-1-1H9a1 1 0 00-1 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-6H3a1 1 0 01-.707-1.707l7-7z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </>
-              ) : (
-                item.name
-              )}
-            </a>
-          </li>
-        )
-      })}
-    </ul>
-  </nav>
+  <div class="pill">
+    <nav aria-label="Primary">
+      <ul>
+        {navItems.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === item.href
+              : currentPath.startsWith(item.href)
+          return (
+            <li>
+              <a
+                class="focus-ring-inset"
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.href === '/' ? (
+                  <>
+                    <span class="sr-only">Go to home</span>
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M9.293 2.293a1 1 0 011.414 0l7 7A1 1 0 0117 11h-1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-3a1 1 0 00-1-1H9a1 1 0 00-1 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-6H3a1 1 0 01-.707-1.707l7-7z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </>
+                ) : (
+                  item.name
+                )}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
 </header>
 
 <style>
@@ -86,6 +91,7 @@ const currentPath = Astro.url.pathname
     margin-left: -0.25rem;
     border-radius: 0.5rem;
     font: 700 1.375rem/1 var(--font-space-grotesk);
+    white-space: nowrap;
     letter-spacing: -0.02em;
   }
   .dot {
@@ -104,18 +110,23 @@ const currentPath = Astro.url.pathname
     font-weight: 300;
   }
 
-  ul {
+  .pill {
+    --nav-gap: 1.125rem;
     display: flex;
+    flex: none;
     overflow: hidden;
     padding: 3px;
     border: 1px solid var(--line);
     border-radius: 99px;
   }
+  ul {
+    display: flex;
+  }
   li a {
     display: grid;
     place-items: center;
     min-height: 2.5rem;
-    padding-inline: 1.125rem;
+    padding-inline: var(--nav-gap);
     border-radius: 99px;
     font-size: 0.9375rem;
     font-weight: 500;
@@ -137,13 +148,28 @@ const currentPath = Astro.url.pathname
     .wordmark {
       font-size: 1.1875rem;
     }
+    .pill {
+      --nav-gap: 0.625rem;
+    }
     li a {
-      padding-inline: 0.625rem;
       font-size: 0.875rem;
     }
   }
+  /* Six items and the wordmark in one row on everything but the largest
+     phones takes tighter spacing. */
+  @media (width < 26.75rem) {
+    .pill {
+      --nav-gap: 0.4375rem;
+    }
+    .wordmark {
+      font-size: 1.0625rem;
+    }
+    li a {
+      font-size: 0.8125rem;
+    }
+  }
   /* The home icon stays, so nothing is lost on the smallest phones. */
-  @media (width < 23rem) {
+  @media (width < 23.25rem) {
     header {
       justify-content: center;
     }

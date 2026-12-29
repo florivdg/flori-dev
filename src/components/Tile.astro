@@ -21,6 +21,9 @@ interface Props {
   priority?: boolean
   /** On touch screens, put the text below the picture instead of over it. */
   stack?: boolean
+  /** Let the picture shine through the bar, and keep the `more` details to
+   * those who can hover: on touch screens they would only cover the picture. */
+  sheer?: boolean
   /** Set by `transition:name`: tiles that share a name grow into each other
    * when the page changes. */
   'data-astro-transition-scope'?: string
@@ -37,6 +40,7 @@ const {
   position,
   priority = false,
   stack = false,
+  sheer = false,
   'data-astro-transition-scope': transitionScope,
   class: className,
   id,
@@ -51,7 +55,7 @@ const Root = href ? 'a' : 'div'
   class:list={[
     'tile',
     `tone-${tone}`,
-    { 'focus-ring': href, stack, art: transitionScope },
+    { 'focus-ring': href, stack, sheer, art: transitionScope },
     className,
   ]}
   data-astro-transition-scope={transitionScope}
@@ -135,19 +139,31 @@ const Root = href ? 'a' : 'div'
     z-index: 1;
     padding: 0.75rem 1rem 0.875rem;
     border-radius: 1.375rem;
-    background: inherit;
+    background: var(--tone);
   }
   .tone-lavender > .bar {
-    background: var(--lavender);
+    --tone: var(--lavender);
   }
   .tone-slate > .bar {
-    background: var(--slate);
+    --tone: var(--slate);
   }
   .tone-taupe > .bar {
-    background: var(--taupe);
+    --tone: var(--taupe);
   }
   .tone-flip > .bar {
-    background: var(--flip);
+    --tone: var(--flip);
+  }
+
+  /* See-through, yet readable on any photo: at 80% the lightest and darkest
+     possible backdrop still leave the text 4.5:1. Peach text needs the photo
+     behind it darkened for that, dark text needs to be a shade darker. */
+  .sheer > .bar {
+    background: color-mix(in srgb, var(--tone) 80%, transparent);
+    color: var(--night);
+  }
+  .sheer.tone-slate > .bar {
+    backdrop-filter: brightness(0.5);
+    color: var(--peach);
   }
 
   /* Zero height, not `display: none`: screen readers get the details at once. */
@@ -221,6 +237,13 @@ const Root = href ? 'a' : 'div'
     .more {
       grid-template-rows: 1fr;
       opacity: 1;
+    }
+    .sheer .more {
+      display: none;
+    }
+    .sheer .bar {
+      padding: 0.5rem 0.875rem 0.5625rem;
+      border-radius: 1.25rem;
     }
     .stack {
       display: flex;

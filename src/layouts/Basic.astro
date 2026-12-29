@@ -19,6 +19,13 @@ const { seo, forceDark = false } = Astro.props
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content={forceDark ? 'dark' : 'light dark'} />
+    {!forceDark && <script is:inline>
+      /* Before the first paint: the visitor's choice from ThemeToggle. */
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('color-scheme') ?? 'light dark'
+      } catch {}
+    </script>}
     {forceDark ? (
       <meta name="theme-color" content="#0f232d" />
     ) : (
@@ -27,11 +34,13 @@ const { seo, forceDark = false } = Astro.props
           name="theme-color"
           content="#f3e2d4"
           media="(prefers-color-scheme: light)"
+          data-scheme="light"
         />
         <meta
           name="theme-color"
           content="#17313e"
           media="(prefers-color-scheme: dark)"
+          data-scheme="dark"
         />
       </>
     )}

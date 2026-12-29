@@ -127,18 +127,19 @@ test('the primary nav indicator survives the pill’s own overflow clip', async 
 }) => {
   await page.goto('/about/')
 
-  const list = page.locator('nav[aria-label="Primary"] ul')
+  const pill = page.locator('header .pill')
   /* The hazard: the pill clips, so any outward ring on a child is cut off. The
-     indicator therefore has to be painted inside the link's own box. */
-  await expect(list).toHaveCSS('overflow', 'hidden')
+     indicator therefore has to be painted inside the control's own box. The pill
+     holds the five links and the theme toggle. */
+  await expect(pill).toHaveCSS('overflow', 'hidden')
 
-  const links = page.locator('nav[aria-label="Primary"] a')
-  const count = await links.count()
-  expect(count).toBe(5)
+  const controls = pill.locator('a, button')
+  const count = await controls.count()
+  expect(count).toBe(6)
 
   for (let i = 0; i < count; i++) {
-    const delta = await measureFocusDelta(links.nth(i), { pad: 8 })
-    const label = `nav link #${i}`
+    const delta = await measureFocusDelta(controls.nth(i), { pad: 8 })
+    const label = `nav control #${i}`
     expect(delta.changedPixels, `${label}: nothing painted`).toBeGreaterThan(
       MIN_CHANGED_PIXELS,
     )
