@@ -53,6 +53,16 @@ Set `updatedDate` in an article's frontmatter after a real change to its content
 (not for typos). It shows on the page and feeds the JSON-LD and the sitemap's
 `lastmod`.
 
+### Share Images
+
+Every page has its own share image (`og:image`), drawn at build time by
+`src/og/render.ts` and served from `/og/<path>.jpg`. Articles and photos get
+theirs from their title and picture. A new static page needs a card in
+`src/og/cards.ts`; without one the build fails and names the page. Look at the
+result in the dev server, for example at `/og/about.jpg`. Pictures are cropped
+to a square around their centre; if that cuts off the subject, add the file to
+`focus` in the same place.
+
 ### Whitespace in `.astro` Files
 
 Astro 7 collapses whitespace like JSX: a line break before or after an inline

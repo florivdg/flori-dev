@@ -51,7 +51,9 @@ alone. On the 2400×1600 canvas:
 
 - **x 650–1750, y 170–1080** holds everything that is needed to get the idea.
   The home page shows about that much, and its text bar covers the rest.
-- **y 170–1430** is what link previews show. Nothing important above or below.
+- **x 420–1980** is what the share image shows (`src/og/`), at full height.
+  Nothing important left or right of it. If the subject has to sit at one side,
+  add the cover to `focus` in `src/og/cards.ts`.
 - What the caption talks about stays above y 1090. On phones the caption covers
   the rest of the article's cover.
 - The sides and the bottom are for extras: trees, a tent, stones, grass.
@@ -90,7 +92,7 @@ something behind. Crop to each hand at 2× or more before you call it done.
 ## Checklist
 
 - [ ] The idea is clear in the "home, narrow" crop, above the text bar
-- [ ] Nothing important is cut off in the "link preview" crop
+- [ ] Nothing important is cut off in the "share image" crop
 - [ ] Hands, faces and lettering checked up close
 - [ ] Nothing floats: everything on the ground has a shadow (`p.ground`)
 - [ ] No sheet ends in mid-air inside the picture

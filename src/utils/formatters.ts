@@ -12,3 +12,11 @@ export function formatDate(date: Date, locale: string = 'en-US'): string {
   }
   return new Intl.DateTimeFormat(locale, options).format(date)
 }
+
+/** The month a photo was taken in, such as "March 2025". */
+export const formatMonth = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
