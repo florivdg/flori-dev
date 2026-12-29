@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import sharp from 'sharp'
 import { expect, test } from './helpers/test'
 import { firstGridDetail, gotoRoute, ROUTES } from './helpers/routes'
 
@@ -28,6 +29,21 @@ for (const route of ROUTES) {
     )
   })
 }
+
+test('every page has a share image of its own', async ({ page, request }) => {
+  const images = new Set<string>()
+  for (const route of ROUTES) {
+    await gotoRoute(page, { ...route, ready: undefined })
+    const url = await meta(page, 'og:image').getAttribute('content')
+    images.add(url!)
+
+    const image = await request.get(new URL(url!).pathname)
+    expect(image.ok(), url!).toBe(true)
+    const { width, height } = await sharp(await image.body()).metadata()
+    expect({ width, height }).toEqual({ width: 1200, height: 630 })
+  }
+  expect(images.size).toBe(ROUTES.length)
+})
 
 test('home describes the site and its author', async ({ page }) => {
   await page.goto('/')

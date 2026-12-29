@@ -89,6 +89,26 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['ui-monospace', 'monospace'],
     },
+    // Only for the share images (src/og/render.ts), never sent to a browser:
+    // Satori can't read WOFF2 or variable fonts.
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Space Grotesk',
+      cssVariable: '--font-og-title',
+      weights: [300, 700],
+      styles: ['normal'],
+      subsets: ['latin'],
+      formats: ['woff'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Inter',
+      cssVariable: '--font-og-text',
+      weights: [500],
+      styles: ['normal'],
+      subsets: ['latin'],
+      formats: ['woff'],
+    },
   ],
 
   output: 'static',

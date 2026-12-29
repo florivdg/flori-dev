@@ -9,14 +9,15 @@ interface OpenGraphData {
   title?: string
   description?: string
   type: 'website' | 'article' | 'profile'
-  image?: ImageMetadata
-  imageAlt?: string
+  /** The path of the page whose share image to use, if not this one's. */
+  card?: string
 }
 
 interface ArticleMetadata {
   published: Date
   modified?: Date
   tags: string[]
+  image?: ImageMetadata
 }
 
 export interface SEOData {

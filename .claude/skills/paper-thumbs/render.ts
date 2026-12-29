@@ -58,7 +58,7 @@ const crops = [
   { name: 'home, narrow', width: 298, height: 432, bar: 128 },
   { name: 'home, tablet', width: 232, height: 432, bar: 150 },
   { name: 'article, phone', width: 358, height: 239, bar: 64 },
-  { name: 'link preview', width: 600, height: 315, bar: 0 },
+  { name: 'share image', width: 286, height: 291, bar: 0 },
 ]
 const gap = 24
 let left = gap

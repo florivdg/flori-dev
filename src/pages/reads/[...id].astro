@@ -38,14 +38,13 @@ const seo: SEOData = {
     description: entry.data.description,
   },
   og: {
-    image: entry.data.image?.src,
-    imageAlt: entry.data.image?.alt,
     type: 'article',
   },
   article: {
     published: entry.data.pubDate,
     modified: entry.data.updatedDate,
     tags: entry.data.tags,
+    image: entry.data.image?.src,
   },
 }
 ---
