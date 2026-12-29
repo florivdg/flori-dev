@@ -1,0 +1,35 @@
+---
+/**
+ * One drawing in two lights, for the `cover` slot of a Tile: the day version in
+ * light mode, the night version in dark mode. It is one <picture>, so the
+ * browser only ever loads the one it shows. ThemeToggle switches the source.
+ */
+import type { ImageMetadata } from 'astro'
+
+interface Props {
+  day: ImageMetadata
+  night: ImageMetadata
+  alt: string
+}
+
+const { day, night, alt } = Astro.props
+---
+
+{/* A layer of its own: tilting the tile then moves the finished picture instead
+    of drawing the whole SVG again. */}
+<picture>
+  <source
+    type="image/svg+xml"
+    media="(prefers-color-scheme: dark)"
+    data-scheme="dark"
+    srcset={night.src}
+  />
+  <img
+    class="cover will-change-transform"
+    src={day.src}
+    alt={alt}
+    width={day.width}
+    height={day.height}
+    fetchpriority="high"
+  />
+</picture>
