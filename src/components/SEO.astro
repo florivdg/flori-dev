@@ -10,7 +10,7 @@ const { seo } = Astro.props
 const { head, og } = seo
 
 /// Use a fallback image if no image is provided
-import fallbackOgImage from '/public/og-image.jpg'
+import fallbackOgImage from '../../public/og-image.jpg'
 let ogImage = fallbackOgImage.src
 
 if (og.image) {

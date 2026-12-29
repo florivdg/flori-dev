@@ -7,10 +7,10 @@ import type { Page } from '@playwright/test'
  * widgets have something deterministic to render.
  */
 
-export const SSE_URL = 'https://van-der-hub.flori.dev/browser/live'
-export const STATS_URL = 'https://van-der-hub.flori.dev/browser/stats'
+const SSE_URL = 'https://van-der-hub.flori.dev/browser/live'
+const STATS_URL = 'https://van-der-hub.flori.dev/browser/stats'
 
-export interface BrowserStreamController {
+interface BrowserStreamController {
   /** Change the value every subsequent reconnect will report. */
   set(bundleId: string): void
   /** How many times the page has (re)connected so far. */
@@ -55,7 +55,7 @@ export async function mockBrowserStream(
   }
 }
 
-export interface StatsPayload {
+interface StatsPayload {
   totalEntries: number
   days: number
   browserDistribution: Record<string, number>
@@ -64,7 +64,7 @@ export interface StatsPayload {
   timeSeriesDistribution: Record<string, Record<string, number>>
 }
 
-export function sampleStats(): StatsPayload {
+function sampleStats(): StatsPayload {
   const days = ['2026-09-01', '2026-09-02', '2026-09-03']
   return {
     totalEntries: 240,

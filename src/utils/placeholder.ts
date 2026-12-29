@@ -1,7 +1,7 @@
 import sharp from 'sharp'
 import type { ImageMetadata } from 'astro'
 
-export interface BlurPlaceholder {
+interface BlurPlaceholder {
   dataUrl: string
   color: string
 }
