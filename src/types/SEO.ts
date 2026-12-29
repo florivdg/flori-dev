@@ -1,9 +1,9 @@
-export interface HeadMetadata {
+interface HeadMetadata {
   title: string
   description: string
 }
 
-export interface OpenGraphData {
+interface OpenGraphData {
   title?: string
   description?: string
   type: 'website' | 'article' | 'profile'

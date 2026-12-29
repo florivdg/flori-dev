@@ -11,14 +11,14 @@ import type { Locator, Page } from '@playwright/test'
  * comes back is where the browser actually put ink.
  */
 
-export interface Rect {
+interface Rect {
   x: number
   y: number
   width: number
   height: number
 }
 
-export interface EdgeCounts {
+interface EdgeCounts {
   top: number
   right: number
   bottom: number
@@ -98,7 +98,7 @@ async function nextFrames(page: Page): Promise<void> {
  * same region render identically. Off-screen `loading="lazy"` images never
  * complete, so only visible ones are awaited, and the wait is capped.
  */
-export async function settlePage(page: Page): Promise<void> {
+async function settlePage(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const capped = (p: Promise<unknown>) =>
       Promise.race([p, new Promise((resolve) => setTimeout(resolve, 3000))])

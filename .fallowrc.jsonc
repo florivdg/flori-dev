@@ -1,0 +1,34 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+
+  // No `entry` list: fallow's Astro, Playwright and Tailwind plugins find the
+  // pages, articles, specs and config files on their own (check with
+  // `bunx fallow project info --entry-points`).
+
+  // Built Slidev decks. They are published as they are, not maintained here.
+  "ignorePatterns": ["public/slides/**"],
+
+  // Run by hand after changes to Vue components (see AGENTS.md).
+  "ignoreDependencies": ["vue-tsc"],
+
+  // Installed on the machine that runs `bun run grid:prepare`.
+  "ignoreBinaries": ["exiftool"],
+
+  "rules": {
+    // Fallow 4 only warns about these by default. The project is clean, so a
+    // new one should fail the audit.
+    "unused-file": "error",
+    "unused-dev-dependency": "error",
+    "unresolved-import": "error",
+    "unlisted-binary": "error",
+    "duplicate-export": "error",
+    "unrendered-component": "error",
+    "unused-component-prop": "error",
+    "unused-component-emit": "error",
+    "stale-suppression": "error",
+
+    // CRAP weighs complexity against unit test coverage. The site is tested
+    // end to end with Playwright, so every function would count as untested.
+    "high-crap-score": "off",
+  },
+}

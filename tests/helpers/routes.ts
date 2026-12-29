@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test'
  * detail view deliberately ships no header, primary nav or footer, so the
  * landmark expectations for it are different rather than merely relaxed.
  */
-export interface RouteSpec {
+interface RouteSpec {
   name: string
   path?: string
   /** For the two collection detail shapes, whose slugs are content-dependent. */
@@ -28,7 +28,7 @@ export const firstGridDetail = async (page: Page) => {
   return href
 }
 
-export const firstArticle = async (page: Page) => {
+const firstArticle = async (page: Page) => {
   await page.goto('/reads/')
   const href = await page
     .locator('main article a[href^="/reads/"], main a[href^="/reads/"]')

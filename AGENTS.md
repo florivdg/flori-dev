@@ -49,4 +49,11 @@ For TypeScript changes, run `bun run astro check` to verify type correctness. Fo
 
 Run `bun run lint --type-aware` to catch linting issues.
 
+Run `bun run fallow:audit --base <base>` before committing, with the branch your
+PR targets as `<base>` (for example `origin/main`). It checks the changed files
+for dead code, duplicates and complexity, and fails on new dead code. Remove what
+it reports, or add an exception with a reason to `.fallowrc.jsonc`. `bun run
+fallow` checks the whole project. Before deleting an export it calls unused, run
+`bunx fallow dead-code --trace <file>:<export>`.
+
 After applying all changes, run `bunx prettier --write` on changed files to ensure consistent formatting.

@@ -10,7 +10,7 @@ export const browserBundleMap = {
   'net.imput.helium': 'Helium',
 } as const
 
-export type BrowserBundleId = keyof typeof browserBundleMap
+type BrowserBundleId = keyof typeof browserBundleMap
 
 export const getBrowserLabel = (bundleId: string) =>
   browserBundleMap[bundleId as BrowserBundleId] ?? null
