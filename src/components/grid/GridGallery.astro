@@ -9,6 +9,14 @@ const images = (await getCollection('grid')).sort((a, b) => {
   }
   return dateComparison
 })
+
+/// Thumbnail width per breakpoint: three columns, two from 425px, else one
+const thumbnailSizes = [
+  '(min-width: 1280px) 368px',
+  '(min-width: 640px) calc((100vw - 152px) / 3)',
+  '(min-width: 425px) calc((100vw - 44px) / 2)',
+  'calc(100vw - 32px)',
+].join(', ')
 ---
 
 <ul
@@ -25,8 +33,10 @@ const images = (await getCollection('grid')).sort((a, b) => {
           <BlurredPicture
             image={entry.data.image}
             alt={entry.data.alt}
-            width={700}
-            height={875}
+            width={800}
+            height={1000}
+            widths={[400, 800, 1100]}
+            sizes={thumbnailSizes}
             loading={i < 3 ? 'eager' : 'lazy'}
             imgClass="relative h-full w-full object-cover object-center"
           />

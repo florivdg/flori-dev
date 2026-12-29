@@ -69,6 +69,7 @@ const seo: SEOData = {
           <Picture
             alt="Florian van der Galiën"
             src={imageFlori}
+            fallbackFormat="webp"
             densities={[1, 2, 3]}
             width={300}
             height={300}
@@ -114,10 +115,10 @@ const seo: SEOData = {
           <Picture
             alt="Me, Florian van der Galiën, at an event representing our product iNFOFLOW."
             src={imageFloriAtWork}
-            formats={['avif', 'webp']}
+            formats={['avif']}
+            fallbackFormat="webp"
             densities={[1, 2, 3]}
             width={700}
-            height={420}
             loading="lazy"
             class="-rotate-1 -skew-x-3 rounded-lg shadow-lg"
           />
@@ -183,7 +184,8 @@ const seo: SEOData = {
           <Picture
             alt="Cute toddler girl and cute baby boy as software engineers in their kids playroom cartoon, flat vector illustration (MidJourney v6)"
             src={imageKids}
-            formats={['avif', 'webp']}
+            formats={['avif']}
+            fallbackFormat="webp"
             densities={[1, 2, 3]}
             width={700}
             height={350}
