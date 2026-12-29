@@ -45,6 +45,17 @@ export default defineConfig({
 
   output: 'static',
 
+  // Every page is static, so images are generated at build time instead of
+  // through Vercel's metered image service. The low effort keeps cold builds
+  // short: AVIF at the default effort takes most of the build's CPU time and
+  // only makes the files about 8% smaller.
+  image: {
+    service: {
+      entrypoint: 'astro/assets/services/sharp',
+      config: { avif: { effort: 2 }, webp: { effort: 2 } },
+    },
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },
@@ -62,7 +73,6 @@ export default defineConfig({
 
   adapter: vercel({
     webAnalytics: { enabled: true },
-    imageService: true,
   }),
 
   security: {

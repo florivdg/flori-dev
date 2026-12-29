@@ -19,10 +19,10 @@ const lazy: boolean = userLazy ?? true
   <Picture
     src={src}
     alt={alt}
-    formats={['avif', 'webp']}
+    formats={['avif']}
+    fallbackFormat="webp"
     densities={[1, 2, 3]}
     width={720}
-    height={480}
     class:list={[
       'h-auto w-full',
       skew ? '-rotate-1 -skew-x-3 rounded-lg shadow-lg' : undefined,

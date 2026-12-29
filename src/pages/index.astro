@@ -99,7 +99,8 @@ const seo: SEOData = {
           <Picture
             alt="Florian van der Galiën"
             src={imageFlori}
-            formats={['avif', 'webp']}
+            formats={['avif']}
+            fallbackFormat="webp"
             densities={[1, 2, 3]}
             width={300}
             height={300}

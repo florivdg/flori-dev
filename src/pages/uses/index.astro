@@ -197,7 +197,8 @@ const entries: UsesSection[] = [
         <div class="group relative mt-8 mb-16">
           <Picture
             alt="A guy coding at night, sitting on a desk, wearing a hoodie, camera from behind, cartoon, super detailed, ambient lighting (MidJourney v6)"
-            formats={['avif', 'webp']}
+            formats={['avif']}
+            fallbackFormat="webp"
             src={imageCodingAtNight}
             densities={[1, 2, 3]}
             width={700}
@@ -208,7 +209,8 @@ const entries: UsesSection[] = [
 
           <Picture
             alt="A guy from behind sitting at a Starbucks at day with a laptop and drinking a coffee. He is coding software and is wearing a hoodie. You can't see his face. The light is ambient and the details are super realistic and everything is much detailed. Make it cartoon style and bright. (MidJourney v6)"
-            formats={['avif', 'webp']}
+            formats={['avif']}
+            fallbackFormat="webp"
             src={imageCodingByDay}
             densities={[1, 2, 3]}
             width={700}
