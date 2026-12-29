@@ -38,6 +38,10 @@ An article's cover lives in its frontmatter (`image.src`, `image.alt` and the
 optional `image.caption`). The article page renders it next to the title, so
 don't repeat it as the first `<Image>` in the MDX body.
 
+New covers are layered paper illustrations, drawn in code and saved as JPEG. Use
+the `paper-thumbs` skill (`.claude/skills/paper-thumbs/SKILL.md`) to draw or
+change one; the drawing for each cover is kept in its `scenes/` folder.
+
 ### Whitespace in `.astro` Files
 
 Astro 7 collapses whitespace like JSX: a line break before or after an inline
