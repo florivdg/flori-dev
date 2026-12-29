@@ -35,3 +35,6 @@ playwright/.cache/
 
 # fallow cache
 .fallow/
+
+# previews of the paper-thumbs skill
+.paper-thumbs/
