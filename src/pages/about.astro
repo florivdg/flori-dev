@@ -1,11 +1,12 @@
 ---
+import { Image } from 'astro:assets'
 import Layout from '../layouts/Layout.astro'
 import MyAge from '../components/MyAge.astro'
 import MySkills from '../components/MySkills.astro'
 import Tile from '../components/Tile.astro'
 import type { SEOData } from '../types/SEO'
 
-import imageKids from '../assets/images/cute_toddler_girl_and_cute_baby_boy_as_software_engineers.jpg'
+import imageKids from '../assets/images/kids_building_a_robot.svg'
 import imageFloriAtDesk from '../assets/images/flori_at_desk_with_microphone.jpg'
 import imageTalk from '../assets/reads/beyond-the-vibe-ubt26-1.jpg'
 
@@ -188,11 +189,17 @@ const seo: SEOData = {
       </section>
       <Tile
         tone="slate"
-        image={imageKids}
-        alt="Cute toddler girl and cute baby boy as software engineers in their kids playroom cartoon, flat vector illustration (MidJourney v6)"
-        sizes="(min-width: 64rem) 60rem, 150vw"
         class="col-span-full min-h-[19rem] sm:min-h-[min(34rem,max(27rem,100svh-7.5rem))] lg:col-span-6"
       >
+        <Fragment slot="cover">
+          {/* A layer of its own: tilting the tile then moves the finished
+              picture instead of drawing the whole SVG again. */}
+          <Image
+            class="cover will-change-transform"
+            src={imageKids}
+            alt="Layered paper illustration of a girl and a boy with glasses building a cardboard robot, which is wired to a laptop"
+          />
+        </Fragment>
         <p class="text-sm font-medium">
           This is how I imagine my kids will be hacking things together when
           they're older.
