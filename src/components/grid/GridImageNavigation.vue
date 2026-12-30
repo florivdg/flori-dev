@@ -36,19 +36,18 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useMagicKeys } from '@vueuse/core'
-import type { CollectionEntry } from 'astro:content'
 
 const props = defineProps<{
-  prev?: CollectionEntry<'grid'>
-  next?: CollectionEntry<'grid'>
+  prevId?: string
+  nextId?: string
 }>()
 
 const prevLink = computed(() =>
-  props.prev ? `/grid/${props.prev.id}/` : undefined,
+  props.prevId ? `/grid/${props.prevId}/` : undefined,
 )
 
 const nextLink = computed(() =>
-  props.next ? `/grid/${props.next.id}/` : undefined,
+  props.nextId ? `/grid/${props.nextId}/` : undefined,
 )
 
 const buttons = computed(() => [

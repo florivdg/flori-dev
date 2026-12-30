@@ -17,14 +17,14 @@
       >
         <div class="h-full overflow-y-auto px-6 pt-6 pb-20">
           <h2 class="subheading mb-4 text-3xl">
-            {{ entry.data.title }}
+            {{ photo.title }}
           </h2>
 
           <p
-            v-if="entry.data.location"
+            v-if="photo.location"
             class="text-taupe -mt-2 mb-4 text-sm font-semibold"
           >
-            {{ entry.data.location }}
+            {{ photo.location }}
           </p>
 
           <table class="mb-4 text-sm font-medium">
@@ -65,7 +65,7 @@
                   <span class="sr-only">Lens</span>
                 </td>
                 <td>
-                  {{ entry.data.exif.lens }}
+                  {{ photo.exif.lens }}
                 </td>
               </tr>
               <tr>
@@ -82,7 +82,7 @@
                   </svg>
                   <span class="sr-only">Aperture</span>
                 </td>
-                <td>f/{{ entry.data.exif.aperture }}</td>
+                <td>f/{{ photo.exif.aperture }}</td>
               </tr>
               <tr>
                 <td>
@@ -103,7 +103,7 @@
                   </svg>
                   <span class="sr-only">Focal length</span>
                 </td>
-                <td>{{ parseInt(entry.data.exif.focal_length) }} mm</td>
+                <td>{{ parseInt(photo.exif.focal_length) }} mm</td>
               </tr>
               <tr>
                 <td>
@@ -138,7 +138,7 @@
                   </svg>
                   <span class="sr-only">Shutter Speed</span>
                 </td>
-                <td>{{ entry.data.exif.shutter_speed }} s</td>
+                <td>{{ photo.exif.shutter_speed }} s</td>
               </tr>
               <tr>
                 <td>
@@ -162,18 +162,18 @@
                   <span class="sr-only">ISO</span>
                 </td>
                 <td>
-                  {{ entry.data.exif.iso }}
+                  {{ photo.exif.iso }}
                 </td>
               </tr>
             </tbody>
           </table>
 
           <p class="mb-6 text-sm font-medium">
-            {{ entry.data.alt }}
+            {{ photo.alt }}
           </p>
 
           <ul class="kicker text-taupe flex flex-wrap gap-x-3 gap-y-1">
-            <li v-for="tag in entry.data.tags" :key="tag">
+            <li v-for="tag in photo.tags" :key="tag">
               #{{ tag.toLowerCase().replaceAll(' ', '') }}
             </li>
           </ul>
@@ -196,7 +196,10 @@ import GridImageInfoButton from './GridImageInfoButton.vue'
  * Props.
  */
 const props = defineProps<{
-  entry: CollectionEntry<'grid'>
+  photo: Pick<
+    CollectionEntry<'grid'>['data'],
+    'title' | 'alt' | 'location' | 'tags' | 'exif'
+  >
 }>()
 
 /**
@@ -221,7 +224,7 @@ watch(escape, (pressed) => {
  * Computed.
  */
 const cameraName = computed(() => {
-  const camera = props.entry.data.exif.camera
+  const camera = props.photo.exif.camera
   switch (camera) {
     case 'Canon EOS R6m2':
       return 'Canon EOS R6 Mark II'
