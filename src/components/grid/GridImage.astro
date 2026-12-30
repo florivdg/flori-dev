@@ -16,6 +16,10 @@ const { entry, prev, next } = Astro.props
 const { width, height } = entry.data.image
 const aspectRatio = `${width} / ${height}`
 const frameWidth = `min(calc(100vw - 1rem), calc((100dvh - 1.5rem) * ${width} / ${height}))`
+
+/// Islands get plain data, never `image`: serializing it counts as using the
+/// original photo, and the build then ships that multi-megabyte file as well.
+const { title, alt, location, tags, exif } = entry.data
 ---
 
 <div class="fixed inset-0 flex h-dvh w-full items-center justify-center bg-night px-2 py-3">
@@ -35,7 +39,10 @@ const frameWidth = `min(calc(100vw - 1rem), calc((100dvh - 1.5rem) * ${width} / 
 
   <GridImageBackButton client:load />
 
-  <GridImageInfoOverlay entry={entry} client:load />
+  <GridImageInfoOverlay
+    photo={{ title, alt, location, tags, exif }}
+    client:load
+  />
 
-  <GridImageNavigation prev={prev} next={next} client:load />
+  <GridImageNavigation prevId={prev?.id} nextId={next?.id} client:load />
 </div>
