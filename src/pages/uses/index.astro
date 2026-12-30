@@ -18,7 +18,7 @@ const seo: SEOData = {
   head: {
     title,
     description:
-      'The editor, terminal, Mac, cameras, and desk setup I use every day as a web developer. My /uses page, inspired by Wes Bos.',
+      'The coding agents, editors, Mac, camera, and desk setup I use every day as a web developer. My /uses page, inspired by Wes Bos.',
   },
   og: {
     type: 'website',
@@ -40,30 +40,44 @@ export interface Uses {
 
 const entries: UsesSection[] = [
   {
-    title: 'Editor and Terminal',
+    title: 'Agents, Editors and Terminal',
     tone: 'sheet',
     class: 'lg:col-span-full',
     uses: [
       {
+        title: 'Claude Code',
+        description:
+          'My coding agent of choice. It helped me rebuild this website.',
+        url: 'https://claude.com/product/claude-code',
+      },
+      {
+        title: 'OpenAI Codex',
+        description: 'The second opinion. It reviews what Claude Code wrote.',
+        url: 'https://openai.com/codex/',
+      },
+      {
         title: 'Visual Studio Code',
-        description: 'My go-to code editor for all things web development.',
+        description: 'Where I read and review what the agents wrote.',
         url: 'https://code.visualstudio.com/',
       },
       {
-        title: 'Warp',
-        description:
-          "It's like the future has finally arrived in the terminal.",
-        url: 'https://warp.dev/',
+        title: 'Zed',
+        description: 'My second editor. Fast and open source.',
+        url: 'https://zed.dev/',
+      },
+      {
+        title: 'Rex',
+        description: 'My terminal. My sessions keep running when I close it.',
+        url: 'https://www.superlogical.com/rex',
       },
       {
         title: 'Starship',
-        description: 'A minimal, infinitely customizable prompt for any shell.',
+        description: 'My shell prompt. Minimal, and easy to customize.',
         url: 'https://starship.rs/',
       },
       {
         title: 'MonoLisa',
-        description:
-          'A font designed to improve developers’ productivity and reduce fatigue.',
+        description: 'My coding font.',
         url: 'https://monolisa.dev/',
       },
       {
@@ -97,9 +111,9 @@ const entries: UsesSection[] = [
         url: 'https://nuphy.com/collections/keyboards/products/air75',
       },
       {
-        title: 'LG 27UK850-W',
-        description:
-          'A 27" 4K monitor. My temporary solution until Apple releases a better Studio Display.',
+        title: 'LG UltraFine evo 32U990A-S',
+        description: 'A 32" 6K monitor with Thunderbolt 5.',
+        url: 'https://www.lg.com/us/monitors/lg-32u990a-s-ultrafine-monitor',
       },
     ],
   },
@@ -131,11 +145,12 @@ const entries: UsesSection[] = [
   {
     title: 'Desk setup',
     tone: 'taupe',
+    class: 'lg:col-span-5',
     uses: [
       {
         title: 'Desktopia Pro X',
         description:
-          "An electrical height adjustable desk. It reminds me to stand up by vibrating. It's solid oak and so beautiful.",
+          "An electric, height-adjustable desk. It reminds me to stand up by vibrating. It's solid oak and so beautiful.",
         url: 'https://www.ergotopia.de/ergonomie-shop/hoehenverstellbarer-schreibtisch/desktopia-pro-elektrisch-memoryschalter',
       },
       {
@@ -148,20 +163,34 @@ const entries: UsesSection[] = [
   },
 
   {
-    title: 'Commute and on the go',
+    title: 'Everyday apps',
     tone: 'flip',
+    class: 'lg:col-span-7',
     uses: [
       {
-        title: 'VanMoof S3',
-        description:
-          'Color: Light. The iPhone of e-bikes. I am in love with the design and the ride.',
-        url: 'https://www.vanmoof.com/s3',
+        title: 'OrbStack',
+        description: 'Runs my Docker containers on the Mac.',
+        url: 'https://orbstack.dev/',
       },
       {
-        title: 'Apple AirPods Pro',
-        description:
-          'First generation. My go-to headphones for conferencing and listening to music and podcasts.',
-        url: 'https://www.apple.com/airpods-pro/',
+        title: 'Raycast',
+        description: 'My launcher for apps and commands.',
+        url: 'https://www.raycast.com/',
+      },
+      {
+        title: 'superwhisper',
+        description: 'Turns what I say into text.',
+        url: 'https://superwhisper.com/',
+      },
+      {
+        title: 'Things',
+        description: 'My to-do list.',
+        url: 'https://culturedcode.com/things/',
+      },
+      {
+        title: 'Adobe Lightroom',
+        description: 'For editing my photos.',
+        url: 'https://www.adobe.com/products/photoshop-lightroom.html',
       },
     ],
   },
@@ -175,9 +204,8 @@ const entries: UsesSection[] = [
         <h1 class="title">Uses</h1>
         <div class="space-y-3">
           <p>
-            Welcome to my Uses page! This is a page where I list out all the
-            hardware, software, and tools that I use on a daily basis to help me
-            stay productive and efficient. Inspired by Wes Bos and his popular{' '}
+            The hardware, software, and tools I use every day. The idea comes
+            from Wes Bos and his{' '}
             <a
               href="https://wesbos.com/uses"
               target="_blank"
@@ -186,10 +214,8 @@ const entries: UsesSection[] = [
             >
               "Uses" page
             </a>
-            , I wanted to create my own list to share with others who are
-            curious about what tools and resources I rely on to get things done.
+            . This is my own list, for anyone who's curious.
           </p>
-          <p>So without further ado, let's dive into my tech stack!</p>
         </div>
       </section>
       <Tile
@@ -207,7 +233,7 @@ const entries: UsesSection[] = [
 
     <div class="grid grid-cols-12 gap-4">
       {entries.map(({ class: className, ...section }) => (
-        <div class:list={['col-span-full grid lg:col-span-6', className]}>
+        <div class:list={['col-span-full grid', className ?? 'lg:col-span-6']}>
           <UsesList {...section} />
         </div>
       ))}
@@ -219,12 +245,11 @@ const entries: UsesSection[] = [
         <div>
           <h3 class="subheading">In real-time ⚡️👨‍💻</h3>
           <p class="mt-4">
-            Welcome to my Default Browser section - where I showcase my
-            indecisiveness in real-time via Server-sent events. Whether I'm
-            feeling a fiery passion for Firefox or a magnetic attraction to
-            Safari, this section will always reveal which browser has stolen my
-            heart (for now). So sit back, let it refresh, and witness the drama
-            unfold. It's like The Bachelor, but for browsers.
+            I can't decide on a browser, so you can watch my indecisiveness in
+            real time, via server-sent events. Some days it's a fiery passion
+            for Firefox, on others a magnetic attraction to Safari. Sit back and
+            see which one has stolen my heart (for now). It's like The Bachelor,
+            but for browsers.
           </p>
         </div>
         <div class="flex flex-wrap gap-x-8">
