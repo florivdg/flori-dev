@@ -1,27 +1,31 @@
 ---
-import { getCollection, render } from 'astro:content'
+import { render } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
-import BoxedContent from '../../components/BoxedContent.astro'
+import ReadList from '../../components/ReadList.astro'
+import Tile from '../../components/Tile.astro'
 import TagList from '../../components/reads/TagList.astro'
+import { getReads, getRelated } from '../../utils/collections'
 import { formatDate } from '../../utils/formatters'
 import type { SEOData } from '../../types/SEO'
 
 export async function getStaticPaths() {
-  const readsEntries = await getCollection('reads', ({ data }) => {
-    return import.meta.env.PROD ? data.draft !== true : true
-  })
-  return readsEntries.map((entry) => ({
+  const reads = await getReads()
+  return reads.map((entry, i) => ({
     params: { id: entry.id },
-    props: { entry },
+    props: {
+      entry,
+      more: getRelated(entry, [...reads.slice(i + 1), ...reads.slice(0, i)]),
+    },
   }))
 }
 
 interface Props {
   entry: CollectionEntry<'reads'>
+  more: CollectionEntry<'reads'>[]
 }
 
-const { entry } = Astro.props
+const { entry, more } = Astro.props
 const { Content } = await render(entry)
 
 /// Page title
@@ -34,37 +38,106 @@ const seo: SEOData = {
     description: entry.data.description,
   },
   og: {
-    image: entry.data.image?.src,
     type: 'article',
+  },
+  article: {
+    published: entry.data.pubDate,
+    modified: entry.data.updatedDate,
+    tags: entry.data.tags,
+    image: entry.data.image?.src,
   },
 }
 ---
 
 <Layout seo={seo}>
+  {/* The tile that was clicked grows into this one: wait until it is parsed. */}
+  <link slot="head" rel="expect" href="#art" blocking="render" />
+
   <main id="main" tabindex="-1">
-    <BoxedContent>
-      <h1
-        class="mb-6 text-5xl font-extrabold text-balance text-slate-600 md:text-6xl dark:text-slate-200"
-      >
-        {entry.data.title}
-      </h1>
+    <a class="back focus-ring" href="/reads/">
+      <span aria-hidden="true">←</span> All reads
+    </a>
 
-      <time
-        datetime={entry.data.pubDate.toISOString()}
-        class="my-6 inline-block text-base font-bold text-slate-500 dark:text-slate-400"
-      >
-        {formatDate(entry.data.pubDate)}
-      </time>
+    <div class="grid grid-cols-12 gap-4">
+      <header class="panel tone-flip intro col-span-full lg:col-span-4">
+        <div>
+          <time
+            class="kicker text-flip-soft"
+            datetime={entry.data.pubDate.toISOString()}
+          >
+            {formatDate(entry.data.pubDate)}
+          </time>
+          {entry.data.updatedDate && (
+            <p class="mt-1 text-sm text-flip-soft">
+              Updated{' '}
+              <time datetime={entry.data.updatedDate.toISOString()}>
+                {formatDate(entry.data.updatedDate)}
+              </time>
+            </p>
+          )}
+          <h1 class="title mt-3">{title}</h1>
+          <p class="mt-4 text-[1.0625rem]">{entry.data.description}</p>
+        </div>
+        <div class="text-flip-soft">
+          <TagList tags={entry.data.tags} />
+        </div>
+      </header>
+      {entry.data.image && (
+        <Tile
+          id="art"
+          tone="slate"
+          image={entry.data.image.src}
+          alt={entry.data.image.alt}
+          transition:name={`read-${entry.id}`}
+          transition:animate="initial"
+          sizes="(min-width: 64rem) 54rem, calc(100vw - 2rem)"
+          class="col-span-full aspect-[3/2] lg:col-span-8 lg:aspect-auto lg:min-h-[min(37rem,max(27rem,100svh-10rem))]"
+          priority
+        >
+          {entry.data.image.caption && (
+            <p class="text-sm font-medium">{entry.data.image.caption}</p>
+          )}
+        </Tile>
+      )}
+    </div>
 
-      <div class="mb-12">
-        <TagList tags={entry.data.tags} />
+    <article class="prose prose-flori">
+      <Content />
+    </article>
+
+    <section aria-labelledby="more">
+      <h2 class="heading px-1 pb-5" id="more">
+        Keep reading
+      </h2>
+      <div class="panel tone-sheet">
+        <ReadList entries={more} />
       </div>
-
-      <article
-        class="prose prose-xl prose-flori prose-code:break-words dark:prose-invert prose-headings:text-balance prose-figcaption:mt-0 prose-figcaption:text-base"
-      >
-        <Content />
-      </article>
-    </BoxedContent>
+    </section>
   </main>
 </Layout>
+
+<style>
+  .back {
+    justify-self: start;
+    padding: 0.5rem 0.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .back:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+  h1.title {
+    font-size: clamp(1.875rem, 2.9vw, 2.5rem);
+    line-height: 1.05;
+    overflow-wrap: break-word;
+  }
+  .prose {
+    width: 100%;
+    margin-inline: auto;
+    padding-block: clamp(1.5rem, 5vw, 3.5rem);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+</style>

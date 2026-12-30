@@ -6,26 +6,18 @@ image:
   {
     src: '../../assets/reads/astro-static-site-gitlab-ci-vps.jpg',
     alt: 'Three astronauts in brightly colored spacesuits walk across a cosmic, rainbow-like path against a vivid space backdrop filled with stars and nebulae, blending hues of blue, green, orange, and pink in a surreal, otherworldly environment.',
+    caption: 'Navigate the cosmos of Astro site deployment with GitLab CI and secure SSH setups.',
   }
 tags: ["Astro", "GitLab CI", "SSH", "rsync", "Deployment"]
 ---
 
-import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/astro-static-site-gitlab-ci-vps.jpg'
 
 Deploying a static site can be straightforward—until you realize that the true backbone of a smooth deployment is a secure SSH setup. While Astro makes building your site a breeze (and Bun keeps your dependency management fun), the real art lies in configuring GitLab CI to deploy your site safely using **rsync over SSH**.
 
 ## Quick Overview of the Astro Build Process
 
-Astro’s ability to generate blazing-fast static sites is one of its biggest draws. With a clean build process, Astro outputs all your static files (typically into a `dist` directory) that are ready to be deployed. In this setup, **Bun** is used for managing dependencies and executing the build, ensuring you get a production-ready site every time.
-
-<Image
-  src={coverImage}
-  alt='Three astronauts in brightly colored spacesuits walk across a cosmic, rainbow-like path against a vivid space backdrop filled with stars and nebulae, blending hues of blue, green, orange, and pink in a surreal, otherworldly environment.'
-  caption="Navigate the cosmos of Astro site deployment with GitLab CI and secure SSH setups."
-  lazy={false}
-/>
+Astro’s ability to generate blazing-fast static sites is one of its biggest draws. With a clean build process, Astro outputs all your static files (typically into a `dist` directory) that are ready to be deployed. In this setup, **Bun** is used for managing dependencies and executing the build, ensuring you get a production-ready site every time. (Does your app need a server? Then [build a Docker image with GitHub Actions](/reads/astro-ssr-docker-image-github-actions/) instead.)
 
 ## Deep Dive into GitLab CI Deployment with SSH and rsync
 

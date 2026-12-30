@@ -1,46 +1,68 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import BoxedContent from '../../components/BoxedContent.astro'
-import FluidContent from '../../components/FluidContent.astro'
 import GridGallery from '../../components/grid/GridGallery.astro'
+import PhotoTile from '../../components/PhotoTile.astro'
+import { getPhotos } from '../../utils/collections'
 import type { SEOData } from '../../types/SEO'
 
 /// Page title
-const title = 'Grid'
+const title = 'Grid: My Photography'
 
 /// OpenGraph meta tags data
 const seo: SEOData = {
   head: {
     title,
-    description: "This is not artificial. It's photography!",
+    description:
+      'Photos by Florian van der Galiën: nature around Bayreuth, animals at the Leipzig zoo, and city life in Barcelona. No AI-generated images here.',
   },
   og: {
     type: 'website',
   },
 }
+
+const [newest, ...photos] = await getPhotos()
 ---
 
 <Layout seo={seo}>
   <main id="main" tabindex="-1">
-    <BoxedContent>
-      <h1 class="mb-6 text-4xl font-black">
-        <span class="font-light line-through" aria-hidden="true">Photos</span>
-        Grid
-      </h1>
-      <p class="mb-4 text-xl font-semibold">
-        <span class="highlight">tl;dr</span> This is not artificial. It's photography!
-      </p>
+    <div class="grid grid-cols-12 gap-4">
+      <section class="panel tone-flip intro col-span-full lg:col-span-4">
+        <h1 class="title">
+          <span class="font-light line-through" aria-hidden="true">
+            Photos
+          </span>{' '}
+          Grid
+        </h1>
+        <div>
+          <p class="text-lg font-semibold text-balance">
+            This is not artificial. It's photography!
+          </p>
+          <p class="mt-3">
+            This is a collection of actual light hitting an actual sensor in an
+            actual camera. No AI-generated images here.
+          </p>
+          <p class="mt-3">I do use AI to help me with my edits, though.</p>
+        </div>
+      </section>
+      <PhotoTile
+        entry={newest}
+        tone="lavender"
+        as="h2"
+        big
+        priority
+        class="col-span-full min-h-[19rem] sm:min-h-[27rem] lg:col-span-8 lg:min-h-[34rem]"
+        sizes="(min-width: 64rem) 54rem, calc(100vw - 2rem)"
+      />
+    </div>
 
-      <p class="mb-8 text-xl lg:mb-12">
-        This is a collection of <span class="highlight">actual light</span>
-        hitting an actual sensor in an actual camera. No AI-generated images here.
-        Just moments captured in time.<br />
-        Although this does not mean that I don't use AI to help me with my edits.
-      </p>
-    </BoxedContent>
-
-    <FluidContent>
-      <GridGallery />
-    </FluidContent>
+    <GridGallery photos={photos} />
   </main>
 </Layout>
+
+<script>
+  /* Lets the back button on the photo page return to this scroll position. */
+  document.querySelector('main')!.addEventListener('click', ({ target }) => {
+    if ((target as Element).closest('a[href^="/grid/"]'))
+      sessionStorage.setItem('from-grid', 'true')
+  })
+</script>

@@ -6,30 +6,22 @@ image:
   {
     src: '../../assets/reads/astro-ssr-docker-image-github-actions.jpg',
     alt: 'Rocket launching into a star-filled night sky with three astronauts in spacesuits watching from the ground, surrounded by colorful clouds and a large planet in the background.',
+    caption: 'Launching Your Astro SSR App with Bun and GitHub Actions',
   }
 tags: ['Astro', 'SSR', 'Bun', 'GitHub Actions', 'Docker']
 ---
 
-import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/astro-ssr-docker-image-github-actions.jpg'
 
 Astro provides a fantastic developer experience for building sites and applications with server-side rendering (SSR). For a [side project](https://github.com/florivdg/quadranto-cloud) I chose **Astro** and **Vue.js** to get started quickly. When I started this project, I was building my Docker images manually and pushing new versions to Docker Hub by hand. But it was definitely time for a change. **Enter GitHub Actions.**
 
 In this guide, you'll learn how I use GitHub Actions to **build, package, and push** my Bun-powered Astro SSR application to the GitHub Container Registry (ghcr.io). Let's dive in.
 
-<Image
-  src={coverImage}
-  alt="Rocket launching into a star-filled night sky with three astronauts in spacesuits watching from the ground, surrounded by colorful clouds and a large planet in the background."
-  caption="Launching Your Astro SSR App with Bun and GitHub Actions"
-  lazy={false}
-/>
-
 ## Quick Recap: Why Astro SSR and Bun?
 
 Astro's server-side rendering (SSR) capabilities allow your applications to handle **dynamic content, authentication, and database interactions** beyond the typical static page generation (yes, you can build things other than blogs with Astro 😜). Combined with Bun - a blazingly fast JavaScript runtime and package manager - I was off to a great start.
 
-While it got me up and running quickly, building, tagging and pushing new versions by hand started to get really annoying. When it's time to deploy, we want efficiency, minimal downtime, and easy scalability. That's where Docker and GitHub Actions come in.
+While it got me up and running quickly, building, tagging and pushing new versions by hand started to get really annoying. When it's time to deploy, we want efficiency, minimal downtime, and easy scalability. That's where Docker and GitHub Actions come in. (If your site is fully static, you don't need any of this. [Copying the files over with rsync](/reads/astro-static-site-deploy-with-gitlab-ci-to-vps/) is enough.)
 
 ## Diving Into GitHub Actions for Docker-Based Deployment
 
@@ -167,7 +159,7 @@ These steps enable building Docker images for multiple architectures (like `amd6
     outputs: type=image,name=target,annotation-index.org.opencontainers.image.description=Organize your projects with the Eisenhower matrix.
 ```
 
-This tells Docker to **build and push** your image, **tagging it** with both the specific version and the `latest` tag. The `annotation-index` contains **descriptive metadata** that makes your image more discoverable and maintainable.
+This tells Docker to **build and push** your image, **tagging it** with both the specific version and the `latest` tag. The `annotation-index` contains **descriptive metadata** that makes your image more discoverable and maintainable. If you still need a Dockerfile, start with my [multi-stage setup for Bun](/reads/running-bun-with-docker/).
 
 <Note>
   **☝️ Attention:** Make sure to set `permissions: packages: write` in order to
@@ -183,6 +175,8 @@ For example, simply pull your newly built image:
 ```bash
 docker pull ghcr.io/your-github-username/astro-ssr-app:latest
 ```
+
+**Update:** If your server has other user accounts, check the UID your container runs as first. [Mine collided with one of them](/reads/container-uids-are-host-uids/).
 
 ## Wrap-Up and Considerations
 

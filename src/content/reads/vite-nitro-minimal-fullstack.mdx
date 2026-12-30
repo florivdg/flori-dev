@@ -6,13 +6,12 @@ image:
   {
     src: '../../assets/reads/vite-nitro-minimal-fullstack.png',
     alt: 'A web server connected to a glowing orange nitro tank. The server has blue and orange indicator lights, while the nitro tank emits a small flame at the bottom. Neon accents and subtle abstract shapes float in the deep, dark background, giving the scene a futuristic, high-energy look.',
+    caption: 'One Vite dev server, full-stack capabilities.',
   }
 tags: ['Nitro', 'Vite', 'Vue 3', 'Better Auth', 'Drizzle', 'Bun']
 ---
 
-import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/vite-nitro-minimal-fullstack.png'
 
 For a recent project, I wanted something pretty specific:
 
@@ -26,13 +25,6 @@ For a recent project, I wanted something pretty specific:
 This is where the new [**Nitro 3 Alpha**](https://v3.nitro.build/) (as a Vite plugin), [**Better Auth**](https://www.better-auth.com), and [**Drizzle**](https://orm.drizzle.team) come together.
 
 In this post, I'll walk you through how this stack is wired: from Vite + Nitro 3 to Better Auth on top of Drizzle, all the way to sharing the session in `event.context` and consuming it from a Vue single page application.
-
-<Image
-  src={coverImage}
-  alt="A web server connected to a glowing orange nitro tank. The server has blue and orange indicator lights, while the nitro tank emits a small flame at the bottom. Neon accents and subtle abstract shapes float in the deep, dark background, giving the scene a futuristic, high-energy look."
-  caption="One Vite dev server, full-stack capabilities."
-  lazy={false}
-/>
 
 ## So Nitro is now a Vite plugin?
 
@@ -359,3 +351,5 @@ To recap, the stack looks like this:
   Uses Better Auth's Vue client to talk to `/auth/*` and consume authenticated APIs like `api/v1/test`.
 
 The result is a full‑stack setup that feels like "just a Vite app" when you're working in it, but hides a surprisingly capable backend behind the scenes.
+
+**Update:** These days I mostly pair Bun, Drizzle, and Better Auth with [Astro as the application framework](/reads/astro-the-perfect-application-framework/).

@@ -6,23 +6,14 @@ image:
   {
     src: '../../assets/reads/the-road-to-ipv6.jpg',
     alt: 'A road split between two contrasting landscapes: an old, industrial area labeled "IPv4" and a modern, futuristic city marked "IPv6," visually representing the evolution from IPv4 to IPv6-only web servers.',
+    caption: 'From Past to Future: The Road from IPv4 Decay to IPv6 Innovation in Web Servers.',
   }
 tags: ['IPv6', 'Hetzner']
 ---
 
-import Image from '../../components/reads/Image.astro'
-import coverImage from '../../assets/reads/the-road-to-ipv6.jpg'
-
 The other day I saw this offer at Hetzner: ARM based virtual cloud server - IPv6 only. For 3.29 € per month! That's 50 cents cheaper than with the IPv4 address included. The Swabian in me thought: That's cheap! But can you run IPv6-only websites?
 
 **tldr;** Yes, of course. But there are a few things to consider.
-
-<Image
-  src={coverImage}
-  alt='A road split between two contrasting landscapes: an old, industrial area labeled "IPv4" and a modern, futuristic city marked "IPv6", visually representing the evolution from IPv4 to IPv6-only web servers.'
-  caption="From Past to Future: The Road from IPv4 Decay to IPv6 Innovation in Web Servers."
-  lazy={false}
-/>
 
 ## Why are IPv6 Addresses Cheaper?
 
@@ -36,7 +27,7 @@ Current operating systems and browsers also support IPv6. So you only need to co
 
 But keep in mind that in addition to provider and device support, you need to run a local IPv6 network. For example, I cannot access my IPv6-only server over our company's VPN because it is only an IPv4 network.
 
-#### Workaround: Proxying
+### Workaround: Proxying
 
 There seem to be solutions for proxying IPv4 to IPv6. But I haven't tried them, and I don't really see the point. If you really need to support IPv4, you should probably just use both, IPv4 and IPv6.
 

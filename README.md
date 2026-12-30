@@ -4,7 +4,7 @@ Source code for [flori.dev](https://flori.dev) — a personal website and blog b
 
 ## Tech Stack
 
-- [Astro](https://astro.build/) v6 — static site generator
+- [Astro](https://astro.build/) v7 — static site generator
 - [Vue 3](https://vuejs.org/) — interactive components (charts, gallery overlays)
 - [TypeScript](https://www.typescriptlang.org/) — strict mode
 - [Tailwind CSS](https://tailwindcss.com/) v4 — styling via Vite plugin
@@ -13,7 +13,7 @@ Source code for [flori.dev](https://flori.dev) — a personal website and blog b
 
 ## Features
 
-- **Reads** — Technical blog with 28+ MDX articles, tag filtering, and syntax-highlighted code blocks
+- **Reads** — Technical blog with 30+ MDX articles, tag filtering, and syntax-highlighted code blocks
 - **Photo Grid** — Gallery with AI-generated metadata (titles, alt text, location, tags) and EXIF data
 - **Browser Stats** — Live dashboard with Server-Sent Events and Vue-based charts
 - **Uses** — Equipment and tools page

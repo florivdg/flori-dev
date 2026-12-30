@@ -6,22 +6,14 @@ image:
   {
     src: '../../assets/reads/running_bun_with_docker.jpg',
     alt: 'A bread bun with a cute, happy face inside a large, teal Docker container. The container is situated on a dock with a serene marina in the background, under a full moon with the Golden Gate Bridge illuminated in the distance. Seagulls are flying in the sky, adding to the calm and picturesque nighttime scene.',
+    caption: 'Containerize Bun for efficient JavaScript environments',
   }
 tags: ['Docker', 'Bun', 'Alpine']
 ---
 
-import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/running_bun_with_docker.jpg'
 
 I find myself coming back to Bun more and more lately for running scripts and side projects. It's fast, has great DX, and is a joy to work with. For a recent project I wanted to deploy a Bun app inside a Docker container. Here's what I learned.
-
-<Image
-  src={coverImage}
-  alt='A bread bun with a cute, happy face inside a large, teal Docker container. The container is situated on a dock with a serene marina in the background, under a full moon with the Golden Gate Bridge illuminated in the distance. Seagulls are flying in the sky, adding to the calm and picturesque nighttime scene.'
-  caption="Containerize Bun for efficient JavaScript environments"
-  lazy={false}
-/>
 
 ## Running Bun in Alpine Linux
 
@@ -80,6 +72,8 @@ ENTRYPOINT [ "bun", "run", "./dist/index.js" ]
 ```
 
 <Note>**🔥 Hot Tip:** If your build step needs packages that aren't available in Alpine, you can use another distro like Ubuntu to build it and then deploy it with Alpine.</Note>
+
+**Update:** `USER bun` is UID 1000 on the host, too. That can bite you: [Your Container User Is a Real User on the Host](/reads/container-uids-are-host-uids/).
 
 ## Bun and Shebangs
 

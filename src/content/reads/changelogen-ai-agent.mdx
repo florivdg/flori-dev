@@ -6,24 +6,16 @@ image:
   {
     src: '../../assets/reads/changelogen-ai-agent.jpg',
     alt: 'Split screen showing a terminal window on the left with colorful conventional commit messages (feat, fix, docs) connected by dotted lines to a CHANGELOG.md file on the right, with a glowing cyan AI robot assistant automating the transformation on a dark blue-purple gradient background.',
+    caption: 'Conventional Commits based CHANGELOG.md with a little bit of AI sauce.',
   }
 tags: ['Git', 'Changelog', 'Agents', 'Conventional Commits', 'AI']
 ---
 
-import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/changelogen-ai-agent.jpg'
 
 For quite a while now I've been using [**Conventional Commits**](https://www.conventionalcommits.org/) to structure my commit messages. This practice not only brings clarity to the development process but also enables automated tools to generate changelogs effortlessly.
 
 Since it's made with and for TypeScript, I've been using [**unjs/changelogen**](https://github.com/unjs/changelogen) to generate my `CHANGELOG.md` files. With my beloved coding agent of choice (as of this week it's Codex CLI 😜) always at hand, I created a simple **slash command** to automate the generation and most importantly to also **clean up** the output.
-
-<Image
-  src={coverImage}
-  alt="Split screen showing a terminal window on the left with colorful conventional commit messages (feat, fix, docs) connected by dotted lines to a CHANGELOG.md file on the right, with a glowing cyan AI robot assistant automating the transformation on a dark blue-purple gradient background."
-  caption="Conventional Commits based CHANGELOG.md with a little bit of AI sauce."
-  lazy={false}
-/>
 
 ## Use Conventional Commits to Structure Your Commits
 
@@ -107,5 +99,7 @@ Now I can simply type `/prompts:changelog SEMVER=minor` and my AI agent will:
   **☝️ Good To Know:** Over-committed? 😜 Let the AI handle merging or
   summarizing your commit messages for a cleaner changelog!
 </Note>
+
+**Update:** Skills go one step further than slash commands. I took [my /orchestrate skill](/reads/breaking-down-my-orchestrate-skill/) apart to show how one works.
 
 This combination of conventional commits, automated tooling, and AI assistance creates a seamless workflow for maintaining clean, accurate changelogs without the manual hassle.

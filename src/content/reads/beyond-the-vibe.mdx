@@ -6,24 +6,17 @@ image:
   {
     src: '../../assets/reads/beyond-the-vibe-ubt26-1.jpg',
     alt: 'Florian speaking at a podium in a lecture hall at the University of Bayreuth, gesturing next to a laptop covered in stickers, with a terminal-styled slide reading "Fragen?" projected behind him and listeners in the foreground.',
+    caption: 'Q&A time at the University of Bayreuth — the best part of every talk.',
   }
 tags: ['AI', 'Agents', 'Claude', 'Software Development']
 ---
 
 import Image from '../../components/reads/Image.astro'
 import Note from '../../components/reads/Note.astro'
-import coverImage from '../../assets/reads/beyond-the-vibe-ubt26-1.jpg'
 import loopsImage from '../../assets/reads/beyond-the-vibe-ubt26-2.jpg'
 import breatherImage from '../../assets/reads/beyond-the-vibe-ubt26-3.jpg'
 import finalSlideImage from '../../assets/reads/beyond-the-vibe-slide-systems.png'
 import titleSlideImage from '../../assets/reads/beyond-the-vibe-slide-title.png'
-
-<Image
-  src={coverImage}
-  alt="Florian speaking at a podium in a lecture hall at the University of Bayreuth, gesturing next to a laptop covered in stickers, with a terminal-styled slide reading 'Fragen?' projected behind him and listeners in the foreground."
-  caption="Q&A time at the University of Bayreuth — the best part of every talk."
-  lazy={false}
-/>
 
 Last week I had the pleasure of giving a guest lecture at the University of Bayreuth. Prof. Dr. Agnes Koschmider's chair for Business Informatics and Process Analytics runs a [lecture series on Generative AI](https://www.pa.uni-bayreuth.de/de/lehre/Generative-KI-2026/Programme/index.html) this summer semester — covering everything from LLM fundamentals and prompt engineering to ethics, data protection, and regulation, with guest speakers adding real-world perspectives from industry and public institutions.
 
@@ -105,6 +98,8 @@ Then: **every change gets a URL.** Vercel builds a preview deployment per branch
 At the top of the ladder sits my favorite insight: **adversarial review.** An agent grading its own work is lenient; one told to _refute_ it is honest. Different perspectives find different bugs, so a loop scales naturally into roles — implementer, reviewer, verifier. At work that's cross-reviews plus the AI review layer in CI. At home it can be as simple as a second agent poking holes in the first one's work.
 
 One honest grounding note: loops need a stop condition, not babysitting. Goal-based (iterate until the Lighthouse score hits 90), interval-based (check open PRs and CI periodically), or event-triggered (a bug report, a dependency upgrade). And not every task needs a fancy loop — start with the simplest thing that works.
+
+**Update:** I've since let one run overnight, for 15 rounds. Here's [how that went](/reads/hill-climbing/).
 
 ## Infrastructure Decides Whether It Scales
 

@@ -1,41 +1,46 @@
 ---
 const skills = [
-  { name: 'Astro', fire: true, puke: false },
-  { name: 'Vue.js', fire: true, puke: false },
-  { name: 'Bun', fire: true, puke: false },
-  { name: 'Tailwind CSS', fire: true, puke: false },
-  { name: 'Supabase', fire: true, puke: false },
-  { name: 'TypeScript', fire: true, puke: false },
-  { name: 'Drizzle ORM', fire: true, puke: false },
-  { name: 'GitHub Copilot', fire: false, puke: false },
-  { name: 'Codex CLI', fire: true, puke: false },
-  { name: 'Claude Code', fire: false, puke: false },
-  { name: 'Postgres', fire: false, puke: false },
-  { name: 'SQLite', fire: false, puke: false },
-  { name: 'Docker', fire: false, puke: false },
-  { name: 'CI/CD', fire: false, puke: false },
-  { name: 'Self-hosting', fire: true, puke: false },
+  'Astro',
+  'Vue.js',
+  'TypeScript',
+  'Bun',
+  'Tailwind CSS',
+  'Claude Code',
+  'OpenAI Codex',
+  'Drizzle ORM',
+  'Postgres',
+  'SQLite',
+  'Better Auth',
+  'Supabase',
+  'Cloudflare Workers',
+  'Playwright',
+  'Docker',
+  'CI/CD',
+  'Self-hosting',
 ]
-
-export interface Props {
-  limit?: number
-}
-
-const { limit } = Astro.props
 ---
 
-<div class="@container">
-  <ul class="grid grid-cols-1 gap-4 @lg:grid-cols-2 @3xl:grid-cols-3">
-    {
-      skills.slice(0, limit ?? skills.length).map((skill) => (
-        <li class="flex -rotate-1 -skew-x-3 items-center rounded border border-slate-200 bg-linear-to-tr from-cyan-50 to-fuchsia-50 px-5 py-3 dark:border-gray-700 dark:bg-gray-900 dark:from-cyan-800/20 dark:to-fuchsia-800/10">
-          <h3 class="inline-block bg-linear-to-tr from-pink-500 to-sky-500 bg-clip-text text-2xl font-bold text-transparent dark:from-pink-400 dark:to-sky-400">
-            {skill.name}
-          </h3>
-          {skill.fire ? <span class="ml-1">🔥</span> : undefined}
-          {skill.puke ? <span class="ml-1">🤮</span> : undefined}
-        </li>
-      ))
-    }
-  </ul>
-</div>
+<ul role="list">
+  {skills.map((skill) => (
+    <>
+      <li>{skill}</li>{' '}
+    </>
+  ))}
+</ul>
+
+<style>
+  ul {
+    font: 700 clamp(1.5rem, 3.1vw, 2.5rem) / 1.24 var(--font-space-grotesk);
+    letter-spacing: -0.035em;
+  }
+  li {
+    display: inline;
+    white-space: nowrap;
+  }
+  li:not(:last-child)::after {
+    content: '·';
+    content: '·' / '';
+    margin: 0 0.05em 0 0.25em;
+    color: light-dark(var(--lavender), #9c91b1);
+  }
+</style>

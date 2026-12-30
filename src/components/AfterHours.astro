@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets'
+import BeyondTheVibe from '../assets/stickers/beyond-the-vibe.svg'
+import Kibo from '../assets/stickers/kibo.svg'
+import kontura from '../assets/stickers/kontura.png'
+---
+
+<section class="panel tone-lavender after col-span-full lg:col-span-6">
+  <div>
+    <h3>
+      After
+      <br />
+      hours.
+    </h3>
+    <svg viewBox="0 0 300 22" aria-hidden="true">
+      <path
+        d="M6 15Q140-3 294 9"
+        fill="none"
+        stroke="#655680"
+        stroke-width="7"
+        stroke-linecap="round"
+      ></path>
+    </svg>
+  </div>
+  <div class="foot">
+    <div>
+      <p>
+        In the evening I build my own things: Beyond The Vibe, my video course
+        on working with AI agents, plus kontura for invoices and Kibo, a
+        pinboard for daycare centers.
+      </p>
+      <a
+        class="go focus-ring"
+        href="https://flori.cloud"
+        target="_blank"
+        rel="noopener"
+      >
+        flori.cloud <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="stickers" aria-hidden="true">
+      <span class="full">
+        <BeyondTheVibe />
+      </span>
+      <span>
+        <Image src={kontura} alt="" width={176} height={176} />
+      </span>
+      <span class="full">
+        <Kibo />
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .after {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  h3 {
+    font: 700 clamp(3rem, 7vw, 5.75rem) / 0.95 var(--font-space-grotesk);
+    letter-spacing: -0.055em;
+  }
+  /* As wide as the words: the drawing takes no part in sizing the box. */
+  .after > :first-child {
+    width: fit-content;
+  }
+  h3 + svg {
+    width: 0;
+    min-width: 100%;
+    margin-top: 0.5rem;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+  .foot > :first-child {
+    flex: 1 1 12rem;
+  }
+  .foot p {
+    max-width: 27ch;
+    line-height: 1.45;
+  }
+  .foot .stickers {
+    padding-right: 0.5rem;
+  }
+  .stickers img {
+    width: 86%;
+    height: auto;
+  }
+</style>

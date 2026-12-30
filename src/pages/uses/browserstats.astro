@@ -1,7 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import BoxedContent from '../../components/BoxedContent.astro'
-import FluidContent from '../../components/FluidContent.astro'
 import BrowserStats from '../../components/BrowserStats.vue'
 import type { SEOData } from '../../types/SEO'
 
@@ -11,7 +9,7 @@ const seo: SEOData = {
   head: {
     title,
     description:
-      'A transparent look at the browsers and machines I actually use, straight from van-der-hub.',
+      'The browsers and machines I actually use, straight from van-der-hub.',
   },
   og: {
     type: 'website',
@@ -21,31 +19,23 @@ const seo: SEOData = {
 
 <Layout seo={seo}>
   <main id="main" tabindex="-1">
-    <BoxedContent>
-      <article>
-        <p
-          class="mb-3 text-sm font-semibold tracking-[0.2em] text-slate-500 uppercase dark:text-slate-400"
-        >
-          /uses · telemetry
-        </p>
-        <h1 class="mb-6 text-4xl font-black text-slate-900 dark:text-white">
-          Browser Usage Stats
-        </h1>
-        <p class="text-xl text-slate-700 dark:text-slate-300">
-          This page streams the same telemetry I use to power the
-          <span class="highlight">current browser</span> widget on my main <a
-            class="link"
-            href="/uses/">/uses</a
-          >
-          page. Everything is recorded by a tiny Deno app running on Deno Deploy and
-          stored in a Turso database so I can compare how my habits change. Switch
-          the time span to see how browser and usage by machine evolves.
-        </p>
-      </article>
-    </BoxedContent>
+    <section class="panel tone-flip">
+      <p class="kicker text-flip-soft">/uses · telemetry</p>
+      <h1 class="title mt-3">Browser Usage Stats</h1>
+      <p class="mt-6 max-w-[44rem] text-[1.0625rem]">
+        This page streams the same telemetry I use to power the current browser
+        widget on my main{' '}
+        <a class="link focus-ring" href="/uses/">
+          /uses
+        </a>{' '}
+        page. Everything is recorded by a tiny Deno app running on Deno Deploy
+        and stored in a Turso database so I can compare how my habits change.
+        Switch the time span to see how browser and usage by machine evolves.
+      </p>
+    </section>
 
-    <FluidContent>
+    <div class="min-h-svh">
       <BrowserStats client:only="vue" />
-    </FluidContent>
+    </div>
   </main>
 </Layout>

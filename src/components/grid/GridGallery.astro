@@ -1,73 +1,77 @@
 ---
-import { getCollection } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
 import BlurredPicture from './BlurredPicture.astro'
 
-const images = (await getCollection('grid')).sort((a, b) => {
-  const dateComparison = b.data.date.getTime() - a.data.date.getTime()
-  if (dateComparison === 0) {
-    return b.id.localeCompare(a.id)
-  }
-  return dateComparison
-})
+interface Props {
+  photos: CollectionEntry<'grid'>[]
+}
 
-/// Thumbnail width per breakpoint: three columns, two from 425px, else one
-const thumbnailSizes = [
-  '(min-width: 1280px) 368px',
-  '(min-width: 640px) calc((100vw - 152px) / 3)',
-  '(min-width: 425px) calc((100vw - 44px) / 2)',
-  'calc(100vw - 32px)',
-].join(', ')
+const { photos } = Astro.props
 ---
 
-<ul
-  class="moments xs:grid-cols-2 -mx-4 grid grid-cols-1 gap-3 sm:mx-0 sm:grid-cols-3 lg:gap-6"
->
-  {
-    images.map((entry, i) => (
-      <li class="moment -rotate-[0.1deg] -skew-x-[0.5deg] overflow-hidden rounded-lg shadow-xl shadow-slate-700/10 transition-all duration-150 hover:scale-105 hover:motion-safe:-rotate-1 dark:shadow-slate-950/20">
+<ul class="moments" role="list">
+  {photos.map(({ id, data: { image, alt } }) => {
+    const ratio = image.width / image.height
+    return (
+      <li
+        class="moment hover:z-1 hover:scale-105 hover:motion-safe:-rotate-1"
+        style={`--ratio: ${ratio.toFixed(3)}`}
+      >
         <a
-          href={`/grid/${entry.id}/`}
-          class="focus-ring-overlay relative block aspect-[4/5] overflow-hidden rounded-lg"
+          href={`/grid/${id}/`}
+          class="focus-ring-overlay relative block h-full overflow-hidden"
           data-grid-link
         >
           <BlurredPicture
-            image={entry.data.image}
-            alt={entry.data.alt}
+            image={image}
+            alt={alt}
             width={800}
-            height={1000}
-            widths={[400, 800, 1100]}
-            sizes={thumbnailSizes}
-            loading={i < 3 ? 'eager' : 'lazy'}
-            imgClass="relative h-full w-full object-cover object-center"
+            widths={[320, 480, 720, 1080]}
+            sizes={`(min-width: 40rem) ${Math.round(ratio * 23)}rem, ${Math.round(ratio * 11)}rem`}
+            imgClass="relative h-full w-full object-cover"
           />
         </a>
       </li>
-    ))
-  }
+    )
+  })}
 </ul>
 
 <style>
+  /* Rows of one height, every photo in its own shape. A photo's share of the
+     row grows with its width, so all of them end up equally tall. */
   .moments {
-    /* @supports (grid-template-rows: masonry) {
-      grid-template-rows: masonry;
+    --row: 19rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .moment {
+    flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--row));
+    min-width: 0;
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    border-radius: 1.5rem;
+    transition:
+      scale 0.2s,
+      rotate 0.2s;
+  }
+  .moment a {
+    border-radius: 1.5rem;
+  }
+  /* Keeps the last row from blowing up to fill the line. */
+  .moments::after {
+    content: '';
+    flex-grow: 1e4;
+  }
+
+  @media (width < 40rem) {
+    .moments {
+      --row: 8.25rem;
+      gap: 0.625rem;
     }
-
-    @supports not (grid-template-rows: masonry) {
-      img {
-        aspect-ratio: 4 / 5;
-      }
-    } */
-
-    &:has(.moment:hover) {
-      .moment:not(:hover) {
-        opacity: 0.75;
-      }
-    }
-
-    &:has(.moment a:focus-visible) {
-      .moment:not(:has(a:focus-visible)) {
-        opacity: 0.75;
-      }
+    .moment,
+    .moment a {
+      border-radius: 1rem;
     }
   }
 </style>
@@ -76,12 +80,6 @@ const thumbnailSizes = [
   const links = Array.from(
     document.querySelectorAll<HTMLAnchorElement>('a[data-grid-link]'),
   )
-
-  links.forEach((l) => {
-    l.addEventListener('click', () => {
-      sessionStorage.setItem('from-grid', 'true')
-    })
-  })
 
   const focusAt = (idx: number) => {
     links[Math.max(0, Math.min(links.length - 1, idx))]?.focus()

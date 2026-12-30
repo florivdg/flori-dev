@@ -6,13 +6,10 @@ interface Props {
   src: ImageMetadata
   alt: string
   caption?: string
-  skew?: boolean
   lazy?: boolean
 }
 
-const { src, alt, skew: userSkew, caption, lazy: userLazy } = Astro.props
-const skew: boolean = userSkew ?? true
-const lazy: boolean = userLazy ?? true
+const { src, alt, caption, lazy = true } = Astro.props
 ---
 
 <figure>
@@ -21,13 +18,10 @@ const lazy: boolean = userLazy ?? true
     alt={alt}
     formats={['avif']}
     fallbackFormat="webp"
-    densities={[1, 2, 3]}
-    width={720}
-    class:list={[
-      'h-auto w-full',
-      skew ? '-rotate-1 -skew-x-3 rounded-lg shadow-lg' : undefined,
-    ]}
+    widths={[480, 720, 1080, 1440]}
+    sizes="(min-width: 47rem) 44rem, calc(100vw - 2rem)"
+    class="h-auto w-full rounded-3xl"
     loading={lazy ? 'lazy' : 'eager'}
   />
-  {caption ? <figcaption class="!mt-[2em] text-balance">{caption}</figcaption> : undefined}
+  {caption && <figcaption>{caption}</figcaption>}
 </figure>

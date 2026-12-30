@@ -1,32 +1,36 @@
 ---
-import { Picture } from 'astro:assets'
 import Layout from '../../layouts/Layout.astro'
-import BoxedContent from '../../components/BoxedContent.astro'
-import FluidContent from '../../components/FluidContent.astro'
+import SectionHead from '../../components/SectionHead.astro'
+import Tile from '../../components/Tile.astro'
+import DayNightPicture from '../../components/DayNightPicture.astro'
 import UsesList from '../../components/UsesList.astro'
 import CurrentBrowser from '../../components/CurrentBrowser.vue'
 import type { SEOData } from '../../types/SEO'
 
-import imageCodingByDay from '../../assets/images/coding_by_day.jpg'
-import imageCodingAtNight from '../../assets/images/coding_at_night.jpg'
+import Bolt from '../../assets/stickers/bolt.svg'
+import Coder from '../../assets/stickers/coder.svg'
+import imageCodingByDay from '../../assets/images/coding_by_day.svg'
+import imageCodingAtNight from '../../assets/images/coding_at_night.svg'
 
 /// Page title
-const title = 'Uses'
+const title = 'Uses: My Hardware, Software and Desk Setup'
 
 /// OpenGraph meta tags data
 const seo: SEOData = {
   head: {
     title,
-    description: 'My Wes Bos inspired /uses page.',
+    description:
+      'The coding agents, editors, Mac, camera, and desk setup I use every day as a web developer. My /uses page, inspired by Wes Bos.',
   },
   og: {
     type: 'website',
   },
 }
 
-export interface UsesSection {
+interface UsesSection {
   title: string
-  secondTitle?: string
+  tone: 'sheet' | 'lavender' | 'slate' | 'taupe' | 'flip'
+  class?: string
   uses: Uses[]
 }
 
@@ -38,29 +42,44 @@ export interface Uses {
 
 const entries: UsesSection[] = [
   {
-    title: 'Editor',
-    secondTitle: 'and Terminal',
+    title: 'Agents, Editors and Terminal',
+    tone: 'sheet',
+    class: 'lg:col-span-full',
     uses: [
       {
+        title: 'Claude Code',
+        description:
+          'My coding agent of choice. It helped me rebuild this website.',
+        url: 'https://claude.com/product/claude-code',
+      },
+      {
+        title: 'OpenAI Codex',
+        description: 'The second opinion. It reviews what Claude Code wrote.',
+        url: 'https://openai.com/codex/',
+      },
+      {
         title: 'Visual Studio Code',
-        description: 'My go-to code editor for all things web development.',
+        description: 'Where I read and review what the agents wrote.',
         url: 'https://code.visualstudio.com/',
       },
       {
-        title: 'Warp',
-        description:
-          "It's like the future has finally arrived in the terminal.",
-        url: 'https://warp.dev/',
+        title: 'Zed',
+        description: 'My second editor. Fast and open source.',
+        url: 'https://zed.dev/',
+      },
+      {
+        title: 'Rex',
+        description: 'My terminal. My sessions keep running when I close it.',
+        url: 'https://www.superlogical.com/rex',
       },
       {
         title: 'Starship',
-        description: 'A minimal, infinitely customizable prompt for any shell.',
+        description: 'My shell prompt. Minimal, and easy to customize.',
         url: 'https://starship.rs/',
       },
       {
         title: 'MonoLisa',
-        description:
-          'A font designed to improve developers’ productivity and reduce fatigue.',
+        description: 'My coding font.',
         url: 'https://monolisa.dev/',
       },
       {
@@ -79,6 +98,7 @@ const entries: UsesSection[] = [
 
   {
     title: 'Hardware',
+    tone: 'lavender',
     uses: [
       {
         title: 'Apple Mac Studio',
@@ -93,54 +113,16 @@ const entries: UsesSection[] = [
         url: 'https://nuphy.com/collections/keyboards/products/air75',
       },
       {
-        title: 'LG 27UK850-W',
-        description:
-          'A 27" 4K monitor. My temporary solution until Apple releases a better Studio Display.',
+        title: 'LG UltraFine evo 32U990A-S',
+        description: 'A 32" 6K monitor with Thunderbolt 5.',
+        url: 'https://www.lg.com/us/monitors/lg-32u990a-s-ultrafine-monitor',
       },
     ],
   },
 
   {
-    title: 'Desk',
-    secondTitle: ' setup',
-    uses: [
-      {
-        title: 'Desktopia Pro X',
-        description:
-          "An electrical height adjustable desk. It reminds me to stand up by vibrating. It's solid oak and so beautiful.",
-        url: 'https://www.ergotopia.de/ergonomie-shop/hoehenverstellbarer-schreibtisch/desktopia-pro-elektrisch-memoryschalter',
-      },
-      {
-        title: 'RECARO Exo FX',
-        description:
-          'A gaming chair. It keeps me comfortable and focused while working.',
-        url: 'https://www.recaro-gaming.com/en/product/recaro-exo-fx-iron-grey/',
-      },
-    ],
-  },
-
-  {
-    title: 'Commute',
-    secondTitle: 'and on the go',
-    uses: [
-      {
-        title: 'VanMoof S3',
-        description:
-          'Color: Light. The iPhone of e-bikes. I am in love with the design and the ride.',
-        url: 'https://www.vanmoof.com/s3',
-      },
-      {
-        title: 'Apple AirPods Pro',
-        description:
-          'First generation. My go-to headphones for conferencing and listening to music and podcasts.',
-        url: 'https://www.apple.com/airpods-pro/',
-      },
-    ],
-  },
-
-  {
-    title: 'Camera',
-    secondTitle: 'and Lenses',
+    title: 'Camera and Lenses',
+    tone: 'slate',
     uses: [
       {
         title: 'Canon EOS R6 Mark II',
@@ -161,148 +143,142 @@ const entries: UsesSection[] = [
       },
     ],
   },
+
+  {
+    title: 'Desk setup',
+    tone: 'taupe',
+    class: 'lg:col-span-5',
+    uses: [
+      {
+        title: 'Desktopia Pro X',
+        description:
+          "An electric, height-adjustable desk. It reminds me to stand up by vibrating. It's solid oak and so beautiful.",
+        url: 'https://www.ergotopia.de/ergonomie-shop/hoehenverstellbarer-schreibtisch/desktopia-pro-elektrisch-memoryschalter',
+      },
+      {
+        title: 'RECARO Exo FX',
+        description:
+          'A gaming chair. It keeps me comfortable and focused while working.',
+        url: 'https://www.recaro-gaming.com/en/product/recaro-exo-fx-iron-grey/',
+      },
+    ],
+  },
+
+  {
+    title: 'Everyday apps',
+    tone: 'flip',
+    class: 'lg:col-span-7',
+    uses: [
+      {
+        title: 'OrbStack',
+        description: 'Runs my Docker containers on the Mac.',
+        url: 'https://orbstack.dev/',
+      },
+      {
+        title: 'Raycast',
+        description: 'My launcher for apps and commands.',
+        url: 'https://www.raycast.com/',
+      },
+      {
+        title: 'superwhisper',
+        description: 'Turns what I say into text.',
+        url: 'https://superwhisper.com/',
+      },
+      {
+        title: 'Things',
+        description: 'My to-do list.',
+        url: 'https://culturedcode.com/things/',
+      },
+      {
+        title: 'Adobe Lightroom',
+        description: 'For editing my photos.',
+        url: 'https://www.adobe.com/products/photoshop-lightroom.html',
+      },
+    ],
+  },
 ]
 ---
 
 <Layout seo={seo}>
   <main id="main" tabindex="-1">
-    <BoxedContent>
-      <article>
-        <h1 class="mb-6 text-4xl font-black">Uses</h1>
-        <p class="mb-4 text-xl font-semibold">
-          <span class="highlight">tl;dr</span> Wes Bos inspired <span
-            class="inline-block rounded-md border border-slate-300 bg-gray-100 px-1 font-mono dark:border-slate-700 dark:bg-slate-900"
-            >/uses</span
-          > page.
-        </p>
-
-        <p class="text-xl">
-          Welcome to my Uses page! This is a page where I list out all the
-          hardware, software, and tools that I use on a <span class="highlight"
-            >daily basis</span
-          > to help me stay productive and efficient. Inspired by Wes Bos and his
-          popular
-          <a
-            href="https://wesbos.com/uses"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link">"Uses" page</a
-          >, I wanted to create my own list to share with others who are curious
-          about what tools and resources I rely on to get things done.
-        </p>
-        <p class="mt-4 text-xl">
-          So without further ado, let's dive into my tech stack!
-        </p>
-
-        <div class="group relative mt-8 mb-16">
-          <Picture
-            alt="A guy coding at night, sitting on a desk, wearing a hoodie, camera from behind, cartoon, super detailed, ambient lighting (MidJourney v6)"
-            formats={['avif']}
-            fallbackFormat="webp"
-            src={imageCodingAtNight}
-            densities={[1, 2, 3]}
-            width={700}
-            height={350}
-            loading="eager"
-            class="hidden -rotate-1 -skew-x-3 rounded-lg shadow-lg dark:block"
-          />
-
-          <Picture
-            alt="A guy from behind sitting at a Starbucks at day with a laptop and drinking a coffee. He is coding software and is wearing a hoodie. You can't see his face. The light is ambient and the details are super realistic and everything is much detailed. Make it cartoon style and bright. (MidJourney v6)"
-            formats={['avif']}
-            fallbackFormat="webp"
-            src={imageCodingByDay}
-            densities={[1, 2, 3]}
-            width={700}
-            height={350}
-            loading="eager"
-            class="block -rotate-1 -skew-x-3 rounded-lg shadow-lg dark:hidden"
-          />
-
-          <div
-            class="absolute right-8 bottom-0 left-8 z-10 -translate-y-8 -rotate-6 -skew-x-3 rounded bg-gray-700/90 px-4 py-2 text-white opacity-0 backdrop-blur-sm transition duration-300 group-hover:translate-y-3 group-hover:rotate-0 group-hover:opacity-100 sm:px-12 sm:py-4 dark:bg-slate-50/90 dark:text-slate-800"
-          >
-            <p class="hidden text-sm leading-tight font-[450] dark:inline">
-              A guy coding at night, sitting on a desk, wearing a hoodie, camera
-              from behind, cartoon, super detailed, ambient lighting (MidJourney
-              v6)
-            </p>
-            <p class="text-sm leading-tight font-[450] dark:hidden">
-              A guy from behind sitting at a Starbucks at day with a laptop and
-              drinking a coffee. He is coding software and is wearing a hoodie.
-              You can't see his face. The light is ambient and the details are
-              super realistic and everything is much detailed. Make it cartoon
-              style and bright. (MidJourney v6)
-            </p>
-          </div>
+    <div class="grid grid-cols-12 gap-4">
+      <section class="panel tone-flip intro col-span-full lg:col-span-4">
+        <h1 class="title">Uses</h1>
+        <div class="space-y-3">
+          <p>
+            The hardware, software, and tools I use every day. The idea comes
+            from Wes Bos and his{' '}
+            <a
+              href="https://wesbos.com/uses"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link focus-ring"
+            >
+              "Uses" page
+            </a>
+            . This is my own list, for anyone who's curious.
+          </p>
         </div>
-
-        {
-          entries.map((u) => {
-            return (
-              <UsesList
-                title={u.title}
-                secondTitle={u.secondTitle}
-                uses={u.uses}
-              />
-            )
-          })
-        }
-      </article>
-    </BoxedContent>
-
-    <FluidContent>
-      <h2 class="mb-12 flex items-center text-4xl font-black">
-        <span
-          >My Default Browser <span class="font-light">(in real-time ⚡️👨‍💻)</span
-          ></span
-        >
-      </h2>
-      <p class="mb-8 text-xl">
-        Welcome to my Default Browser section - where I showcase my
-        indecisiveness in <span class="highlight">real-time</span> via <span
-          class="highlight">Server-sent events</span
-        >. Whether I'm feeling a fiery passion for Firefox or a magnetic
-        attraction to Safari, this section will always reveal which browser has
-        stolen my heart (for now). So sit back, let it refresh, and witness the
-        drama unfold. It's like The Bachelor, but for browsers.
-      </p>
-
-      <CurrentBrowser client:only="vue" />
-
-      <div
-        class="mt-12 flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-center"
+      </section>
+      <Tile
+        tone="slate"
+        class="col-span-full min-h-[14rem] sm:min-h-[24rem] lg:col-span-8 lg:min-h-[32rem]"
       >
-        <a
-          href="/reads/default-browser-server-sent-events/"
-          class="focus-ring inline-flex -skew-x-6 items-center rounded bg-linear-to-tr from-pink-500 to-blue-500 px-8 py-2 font-mono font-semibold text-white transition-all duration-150 hover:z-10 hover:scale-150 hover:rotate-0 hover:skew-x-0 hover:shadow-2xl focus-visible:z-10 focus-visible:scale-150 focus-visible:rotate-0 focus-visible:skew-x-0"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            class="mr-2 h-5 w-5"
-            aria-hidden="true"
+        <DayNightPicture
+          slot="cover"
+          day={imageCodingByDay}
+          night={imageCodingAtNight}
+          alt="Layered paper illustration of Flori in a purple hoodie, seen from behind, writing code on a laptop by a window with a view of the hills"
+        />
+      </Tile>
+    </div>
+
+    <div class="grid grid-cols-12 gap-4">
+      {entries.map(({ class: className, ...section }) => (
+        <div class:list={['col-span-full grid', className ?? 'lg:col-span-6']}>
+          <UsesList {...section} />
+        </div>
+      ))}
+    </div>
+
+    <SectionHead title="My Default Browser" />
+    <div class="grid grid-cols-12 gap-4">
+      <section class="panel tone-sheet intro col-span-full lg:col-span-5">
+        <div>
+          <div class="flex items-center gap-3">
+            <h3 class="subheading">In real-time</h3>
+            <div class="stickers small" aria-hidden="true">
+              <span>
+                <Bolt />
+              </span>
+              <span>
+                <Coder />
+              </span>
+            </div>
+          </div>
+          <p class="mt-4">
+            I can't decide on a browser, so you can watch my indecisiveness in
+            real time, via server-sent events. Some days it's a fiery passion
+            for Firefox, on others a magnetic attraction to Safari. Sit back and
+            see which one has stolen my heart (for now). It's like The Bachelor,
+            but for browsers.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-x-8">
+          <a
+            class="go focus-ring"
+            href="/reads/default-browser-server-sent-events/"
           >
-            <path
-              d="M12 .75a8.25 8.25 0 00-4.135 15.39c.686.398 1.115 1.008 1.134 1.623a.75.75 0 00.577.706c.352.083.71.148 1.074.195.323.041.6-.218.6-.544v-4.661a6.714 6.714 0 01-.937-.171.75.75 0 11.374-1.453 5.261 5.261 0 002.626 0 .75.75 0 11.374 1.452 6.712 6.712 0 01-.937.172v4.66c0 .327.277.586.6.545.364-.047.722-.112 1.074-.195a.75.75 0 00.577-.706c.02-.615.448-1.225 1.134-1.623A8.25 8.25 0 0012 .75z"
-            ></path>
-            <path
-              fill-rule="evenodd"
-              d="M9.013 19.9a.75.75 0 01.877-.597 11.319 11.319 0 004.22 0 .75.75 0 11.28 1.473 12.819 12.819 0 01-4.78 0 .75.75 0 01-.597-.876zM9.754 22.344a.75.75 0 01.824-.668 13.682 13.682 0 002.844 0 .75.75 0 11.156 1.492 15.156 15.156 0 01-3.156 0 .75.75 0 01-.668-.824z"
-              clip-rule="evenodd"></path>
-          </svg>
-
-          <span>How does this work?</span>
-        </a>
-
-        <a
-          href="/uses/browserstats/"
-          class="focus-ring inline-flex -skew-x-6 items-center rounded border border-slate-300 px-8 py-2 font-mono font-semibold text-slate-900 transition hover:skew-0 hover:border-slate-500 hover:text-slate-600 dark:border-slate-700 dark:text-white dark:hover:border-slate-500 dark:hover:text-slate-200"
-        >
-          View stats
-        </a>
+            How does this work? <span aria-hidden="true">→</span>
+          </a>
+          <a class="go focus-ring" href="/uses/browserstats/">
+            View stats <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+      <div class="panel tone-flip col-span-full min-h-[28rem] lg:col-span-7 lg:min-h-[32rem]">
+        <CurrentBrowser client:only="vue" />
       </div>
-    </FluidContent>
+    </div>
   </main>
 </Layout>

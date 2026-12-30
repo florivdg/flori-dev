@@ -1,20 +1,16 @@
 <template>
-  <section class="browser-stats flex flex-col gap-8">
+  <section class="browser-stats flex flex-col gap-4">
     <header
-      class="flex flex-col gap-4 rounded-2xl bg-slate-50/90 p-6 shadow-xl shadow-slate-700/10 transition-shadow duration-200 sm:flex-row sm:items-end sm:justify-between dark:bg-slate-900/60 dark:shadow-slate-950/30"
+      class="panel tone-lavender flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
     >
       <div>
-        <p
-          class="text-xs font-semibold tracking-widest text-slate-500 uppercase dark:text-slate-400"
-        >
-          Default browser tracker
-        </p>
-        <h2 class="mt-2 text-3xl font-black text-slate-900 dark:text-white">
-          Live defaults from my Macs
-        </h2>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <p class="kicker">Default browser tracker</p>
+        <h2 class="heading mt-2">Live defaults from my Macs</h2>
+        <p class="mt-3 max-w-[60ch] text-[0.9375rem]">
           These counts come from the LaunchAgent + SSE backend I describe in my
-          <a href="/reads/default-browser-server-sent-events/" class="link"
+          <a
+            href="/reads/default-browser-server-sent-events/"
+            class="link focus-ring"
             >Reads article</a
           >
           and reflect which browser is currently the default on my Macs for the
@@ -22,14 +18,9 @@
         </p>
       </div>
 
-      <label
-        class="flex flex-col gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
-      >
+      <label class="kicker flex flex-col gap-2">
         Time span
-        <select
-          v-model="selectedRange"
-          class="timeframe-select w-full appearance-none rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 pr-14 text-base font-semibold text-slate-900 shadow-inner shadow-white/40 focus:border-sky-400 focus:ring-2 focus:ring-sky-200 focus:outline-none sm:min-w-[220px] dark:border-slate-600/50 dark:bg-slate-900/70 dark:text-white dark:shadow-none dark:focus:border-sky-500/70 dark:focus:ring-sky-500/30"
-        >
+        <select v-model="selectedRange" class="timeframe-select focus-ring">
           <option
             v-for="option in timeframeOptions"
             :key="option.value"
@@ -41,18 +32,14 @@
       </label>
     </header>
 
-    <div
-      v-if="errorMessage"
-      role="alert"
-      class="rounded-2xl bg-rose-50/80 p-6 text-rose-800 shadow-xl shadow-rose-200/40 dark:bg-rose-950/40 dark:text-rose-100 dark:shadow-rose-950/30"
-    >
+    <div v-if="errorMessage" role="alert" class="panel tone-taupe">
       <p class="font-semibold">Unable to load stats</p>
       <p class="mt-2 text-sm">
         {{ errorMessage }}
       </p>
       <button
         type="button"
-        class="mt-4 inline-flex items-center rounded-lg border border-slate-900/10 bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition hover:border-slate-900/20 dark:border-white/10 dark:bg-transparent dark:text-white dark:hover:border-white/30"
+        class="focus-ring bg-raven text-peach mt-4 min-h-11 cursor-pointer rounded-full px-5 text-sm font-semibold"
         @click="fetchStats"
       >
         Try again
@@ -64,12 +51,12 @@
         v-if="!stats && isLoading"
         role="status"
         aria-live="polite"
-        class="rounded-2xl bg-slate-50/90 p-8 text-center text-slate-500 shadow-xl shadow-slate-700/10 dark:bg-slate-900/60 dark:text-slate-300 dark:shadow-slate-950/20"
+        class="panel tone-sheet text-soft text-center"
       >
         Loading usage details…
       </div>
 
-      <div v-else-if="stats" class="flex flex-col gap-8">
+      <div v-else-if="stats" class="flex flex-col gap-4">
         <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <StatsCard
             v-for="card in summaryCards"
@@ -80,7 +67,7 @@
           />
         </section>
 
-        <section class="grid gap-8 xl:grid-cols-2">
+        <section class="grid gap-4 xl:grid-cols-2">
           <StatsPanel
             title="Default browser distribution"
             subtitle="Who holds the default slot most often"
@@ -220,22 +207,16 @@
           <article
             v-for="machine in machineBreakdown"
             :key="machine.id"
-            class="rounded-2xl bg-slate-50 p-5 shadow-xl shadow-slate-700/10 transition-shadow duration-200 dark:bg-slate-900/70 dark:shadow-slate-950/20"
+            class="panel tone-sheet"
           >
             <div class="flex items-baseline justify-between gap-4">
               <div>
-                <p
-                  class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400"
-                >
+                <p class="kicker text-soft">
                   {{ formatMachineLabel(machine.id) }}
                 </p>
-                <p class="text-xl font-bold text-slate-900 dark:text-white">
-                  {{ machine.sessions }} updates
-                </p>
+                <p class="subheading mt-1">{{ machine.sessions }} updates</p>
               </div>
-              <p
-                class="text-sm font-semibold text-slate-600 dark:text-slate-300"
-              >
+              <p class="kicker text-soft">
                 {{ machine.share }}
               </p>
             </div>
@@ -244,7 +225,7 @@
               <li
                 v-for="browser in machine.browsers"
                 :key="browser.id"
-                class="flex items-center justify-between text-sm text-slate-600 dark:text-slate-300"
+                class="flex items-center justify-between text-sm"
               >
                 <span class="flex items-center gap-2">
                   <span
@@ -253,9 +234,7 @@
                   ></span>
                   {{ browser.name }}
                 </span>
-                <span
-                  class="font-mono text-xs text-slate-500 dark:text-slate-400"
-                >
+                <span class="text-soft text-sm tabular-nums">
                   {{ browser.count }} ({{ browser.share }})
                 </span>
               </li>
@@ -264,10 +243,7 @@
         </section>
       </div>
 
-      <div
-        v-else
-        class="rounded-2xl bg-slate-50/90 p-8 text-center text-slate-500 shadow-xl shadow-slate-700/10 dark:bg-slate-900/60 dark:text-slate-300 dark:shadow-slate-950/20"
-      >
+      <div v-else class="panel tone-sheet text-soft text-center">
         No stats were returned for this time selection.
       </div>
     </div>
@@ -733,35 +709,23 @@ watch(selectedRange, () => {
 }
 
 .browser-stats {
-  --vis-legend-label-color: #475569;
-}
-
-@media (prefers-color-scheme: dark) {
-  .browser-stats {
-    --vis-legend-label-color: #cbd5e1;
-  }
-}
-
-:global(.dark) .browser-stats {
-  --vis-legend-label-color: #cbd5e1;
+  --vis-legend-label-color: var(--soft);
+  --vis-axis-tick-label-color: var(--soft);
+  --vis-axis-grid-color: var(--line);
+  --vis-font-family: var(--font-inter);
 }
 
 .timeframe-select {
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%2363748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 5l3.5 4 3.5-4'/%3E%3C/svg%3E");
-  background-image: var(--select-chevron);
-  background-repeat: no-repeat;
-  background-position: right 1.35rem center;
-  background-size: 0.75rem;
-  padding-right: 3.5rem;
+  min-width: min(100%, 13.75rem);
+  min-height: 3rem;
+  padding-inline: 1.25rem 3rem;
+  border-radius: 99px;
+  background: var(--raven)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23f3e2d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 5l3.5 4 3.5-4'/%3E%3C/svg%3E")
+    no-repeat right 1.25rem center;
+  color: var(--peach);
+  font-size: 1rem;
   appearance: none;
-}
-
-.timeframe-select::-ms-expand {
-  display: none;
-}
-
-:global(.dark) .timeframe-select {
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%23f8fafc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 5l3.5 4 3.5-4'/%3E%3C/svg%3E");
 }
 
 @media (min-width: 768px) {

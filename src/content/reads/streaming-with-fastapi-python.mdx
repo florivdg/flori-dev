@@ -6,23 +6,14 @@ image:
   {
     src: '../../assets/reads/python_fastapi_event_stream.jpg',
     alt: 'A cartoon Python snake creatively intertwined with a flowing stream of text and data, symbolizing text/event-stream. The Python snake is depicted with a friendly and intelligent look, interacting with the stream. In the background, a simplified representation of the FastAPI logo, with its characteristic green and white colors, is visible. The overall atmosphere is tech-savvy and engaging',
+    caption: 'A cartoon Python snake intertwined with a flowing stream of text and data, symbolizing text/event-stream.',
   }
 tags: ['python', 'gpt', 'openai', 'fastapi']
 ---
 
-import Image from '../../components/reads/Image.astro'
-import coverImage from '../../assets/reads/python_fastapi_event_stream.jpg'
-
 Exactly seven months ago today, I published an article about [streaming on the edge with Deno](/reads/streaming-on-the-edge/). At that time, I worked on a project involving streaming OpenAI API responses to users, similar to what ChatGPT does.
 
 For our upcoming project, instead of using Supabase as the backend, we're opting for Python and FastAPI. Personally, I've never coded anything in Python beyond some basic proof-of-concept stuff, so I'm excited to learn something new.
-
-<Image
-  src={coverImage}
-  alt="A cartoon Python snake creatively intertwined with a flowing stream of text and data, symbolizing text/event-stream. The Python snake is depicted with a friendly and intelligent look, interacting with the stream. In the background, a simplified representation of the FastAPI logo, with its characteristic green and white colors, is visible. The overall atmosphere is tech-savvy and engaging."
-  caption="A cartoon Python snake intertwined with a flowing stream of text and data, symbolizing text/event-stream."
-  lazy={false}
-/>
 
 ## Inspiration
 
@@ -126,3 +117,5 @@ def campaign(prompt: str = Query(..., max_length=20)):
 ## Conclusion
 
 I'm really impressed with FastAPI and Python so far. It's a great combination for building APIs. It seems quite performant and the code is very readable. Projects built with FastAPI appear to be quite maintainable, too. This is why we chose FastAPI over a full-blown Django project for something lightweight and efficient.
+
+**Update:** In 2026 I had Claude Code [rewrite our FastAPI backend in TypeScript](/reads/slop-fork-migrating-python-backend-to-bun-with-claude-code/).

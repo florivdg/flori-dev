@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets'
 import SpeedInsights from '@vercel/speed-insights/astro'
 import SEO from '../components/SEO.astro'
 import type { SEOData } from '../types/SEO'
@@ -13,46 +14,51 @@ export interface Props {
 const { seo, forceDark = false } = Astro.props
 ---
 
-<html lang="en" class:list={['h-full antialiased', { dark: forceDark }]}>
+<html lang="en" class:list={['antialiased', { dark: forceDark }]}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    {
-      forceDark ? (
-        <meta name="theme-color" content="rgb(3 7 18)" />
-      ) : (
-        <>
-          <meta
-            name="theme-color"
-            content="#fff"
-            media="(prefers-color-scheme: light)"
-          />
-          <meta
-            name="theme-color"
-            content="rgb(31 41 55)"
-            media="(prefers-color-scheme: dark)"
-          />
-        </>
-      )
-    }
-    <link
-      rel="preload"
-      href="/fonts/Mona-Sans.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/Monaspace-Neon.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content={forceDark ? 'dark' : 'light dark'} />
+    {!forceDark && <script is:inline>
+      /* Before the first paint: the visitor's choice from ThemeToggle. */
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('color-scheme') ?? 'light dark'
+      } catch {}
+    </script>}
+    {forceDark ? (
+      <meta name="theme-color" content="#0f232d" />
+    ) : (
+      <>
+        <meta
+          name="theme-color"
+          content="#f3e2d4"
+          media="(prefers-color-scheme: light)"
+          data-scheme="light"
+        />
+        <meta
+          name="theme-color"
+          content="#17313e"
+          media="(prefers-color-scheme: dark)"
+          data-scheme="dark"
+        />
+      </>
+    )}
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-inter" preload />
+    {/* Only fetched where there is code to show. */}
+    <Font cssVariable="--font-monaspace-neon" />
+    <slot name="head" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="me" href="https://sueden.social/@florivdg" />
     <meta name="fediverse:creator" content="@florivdg@sueden.social" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="flori.dev"
+      href="/rss.xml"
+    />
     <meta name="generator" content={Astro.generator} />
     <SEO seo={seo} />
     <script
@@ -72,24 +78,15 @@ const { seo, forceDark = false } = Astro.props
         }
     </script>
   </head>
-  <body class="bg-zinc-50 text-slate-600 dark:bg-gray-900 dark:text-slate-200">
+  <body>
     <a
       href="#main"
-      class="focus-ring sr-only z-[100] focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:font-semibold focus:text-slate-900 focus:shadow-lg dark:focus:bg-gray-800 dark:focus:text-white"
-      >Skip to content</a
+      class="focus-ring sr-only z-[100] focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:rounded-full focus:bg-flip focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-flip-ink"
     >
-    <div class="fixed inset-0 flex justify-center">
-      <div class="flex w-full max-w-5xl">
-        <div
-          class="w-full bg-white ring-1 ring-zinc-100 dark:bg-gray-800 dark:ring-gray-700/80"
-        >
-        </div>
-      </div>
-    </div>
+      Skip to content
+    </a>
 
-    <div class="relative">
-      <slot />
-    </div>
+    <slot />
 
     <SpeedInsights />
   </body>

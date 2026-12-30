@@ -12,7 +12,8 @@
         viewBox="0 0 24 24"
         stroke-width="1.25"
         stroke="currentColor"
-        class="h-6 w-6 text-slate-700 dark:text-slate-300"
+        class="h-6 w-6"
+        aria-hidden="true"
       >
         <path
           stroke-linecap="round"

@@ -11,7 +11,8 @@ interface Props {
   /** Image widths to offer. Needs `sizes`, and replaces the 1x/2x variants. */
   widths?: number[]
   sizes?: string
-  loading?: 'eager' | 'lazy'
+  /** The picture a page is about: load it first, and show it without a fade. */
+  priority?: boolean
   imgClass?: string
   pictureClass?: string
 }
@@ -23,7 +24,7 @@ const {
   height,
   widths,
   sizes,
-  loading = 'lazy',
+  priority = false,
   imgClass,
   pictureClass,
 } = Astro.props
@@ -38,22 +39,24 @@ const placeholder = await generateBlurPlaceholder(image)
     backgroundImage: `url('${placeholder.dataUrl}')`,
   }}
   class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center blur-xl"
->
-</div>
+></div>
 
 <Picture
   src={image}
   alt={alt}
   width={width}
   height={height}
-  {...widths ? { widths, sizes } : { densities: [1, 2] }}
+  {...(widths ? { widths, sizes } : { densities: [1, 2] })}
   formats={['webp']}
   fallbackFormat="webp"
   quality={60}
-  loading={loading}
+  priority={priority}
   data-blurred-img
   pictureAttributes={pictureClass ? { class: pictureClass } : undefined}
-  class:list={['opacity-0 transition-opacity duration-500', imgClass]}
+  class:list={[
+    !priority && 'opacity-0 transition-opacity duration-500',
+    imgClass,
+  ]}
 />
 
 <script>
