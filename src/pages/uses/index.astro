@@ -7,6 +7,8 @@ import UsesList from '../../components/UsesList.astro'
 import CurrentBrowser from '../../components/CurrentBrowser.vue'
 import type { SEOData } from '../../types/SEO'
 
+import Bolt from '../../assets/stickers/bolt.svg'
+import Coder from '../../assets/stickers/coder.svg'
 import imageCodingByDay from '../../assets/images/coding_by_day.svg'
 import imageCodingAtNight from '../../assets/images/coding_at_night.svg'
 
@@ -243,7 +245,17 @@ const entries: UsesSection[] = [
     <div class="grid grid-cols-12 gap-4">
       <section class="panel tone-sheet intro col-span-full lg:col-span-5">
         <div>
-          <h3 class="subheading">In real-time ⚡️👨‍💻</h3>
+          <div class="flex items-center gap-3">
+            <h3 class="subheading">In real-time</h3>
+            <div class="stickers small" aria-hidden="true">
+              <span>
+                <Bolt />
+              </span>
+              <span>
+                <Coder />
+              </span>
+            </div>
+          </div>
           <p class="mt-4">
             I can't decide on a browser, so you can watch my indecisiveness in
             real time, via server-sent events. Some days it's a fiery passion

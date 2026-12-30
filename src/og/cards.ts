@@ -11,7 +11,7 @@ export interface Card {
   tone: 'flip' | 'lavender'
   /** One picture or three, as paths from the project root. */
   pictures?: string[]
-  /** One sticker or three instead of a picture, as paths, too. */
+  /** One, three or four stickers instead of a picture, as paths, too. */
   stickers?: string[]
 }
 
@@ -31,7 +31,7 @@ const pages: Record<string, Card> = {
     title: 'Hello, I\u00A0am\u00A0Flori.',
     text: 'As a web developer I do a Vue things.',
     tone: 'flip',
-    stickers: logos,
+    stickers: [...logos, `${stickers}/peace.svg`],
   },
   '/about/': {
     title: 'About me',

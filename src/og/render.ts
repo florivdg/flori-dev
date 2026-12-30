@@ -35,6 +35,7 @@ const tones = {
 type Fonts = SatoriOptions['fonts']
 type Element = Parameters<typeof satori>[0]
 type Style = Record<string, string | number>
+type StickerSpot = { x: number; y: number; size: number; turn: number }
 
 const box = (style: Style, ...children: unknown[]) =>
   ({
@@ -186,16 +187,25 @@ async function drawPicture(file: string, width: number, height: number) {
     .toBuffer()
 }
 
+/** Where the stickers lie, by how many there are. */
+const stickerSpots: Record<number, StickerSpot[]> = {
+  1: [{ x: 286, y: 291, size: 270, turn: 6 }],
+  3: [
+    { x: 135, y: 270, size: 200, turn: -9 },
+    { x: 287, y: 322, size: 200, turn: 5 },
+    { x: 436, y: 262, size: 200, turn: 12 },
+  ],
+  4: [
+    { x: 135, y: 396, size: 190, turn: -9 },
+    { x: 283, y: 440, size: 190, turn: 5 },
+    { x: 432, y: 388, size: 190, turn: 12 },
+    { x: 290, y: 172, size: 230, turn: -6 },
+  ],
+}
+
 /** Stickers on a dusky tile, as in the hero of the home page. */
 async function drawStickers(files: string[]) {
-  const spots =
-    files.length === 1
-      ? [{ x: 286, y: 291, size: 270, turn: 6 }]
-      : [
-          { x: 135, y: 270, size: 200, turn: -9 },
-          { x: 287, y: 322, size: 200, turn: 5 },
-          { x: 436, y: 262, size: 200, turn: 12 },
-        ]
+  const spots = stickerSpots[files.length]
   const stickers = await Promise.all(
     files.map(async (file, i) => {
       const { x, y, size, turn } = spots[i]
