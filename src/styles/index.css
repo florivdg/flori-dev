@@ -245,6 +245,17 @@
   figcaption {
     text-wrap: pretty;
   }
+
+  /* Short texts break into lines of about the same length. */
+  h1,
+  h2,
+  h3,
+  h4,
+  dd,
+  .bar p,
+  .short p {
+    text-wrap: balance;
+  }
 }
 
 @layer components {
