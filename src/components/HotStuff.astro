@@ -1,4 +1,6 @@
 ---
+import Flame from '../assets/stickers/flame.svg'
+
 const stuff = [
   {
     name: 'fallow',
@@ -29,7 +31,14 @@ const stuff = [
 ---
 
 <section class="panel tone-taupe col-span-full">
-  <h3 class="subheading">🔥 Hot Stuff</h3>
+  <div class="flex items-center gap-3">
+    <div class="stickers small" aria-hidden="true">
+      <span>
+        <Flame />
+      </span>
+    </div>
+    <h3 class="subheading">Hot Stuff</h3>
+  </div>
 
   <ul class="hot-stuff" role="list">
     {stuff.map((s) => (

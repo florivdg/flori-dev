@@ -373,6 +373,20 @@
     }
   }
 
+  /* Next to a heading, in place of an emoji. */
+  .stickers.small > * {
+    width: 2.75rem;
+    height: 2.75rem;
+    box-shadow: 0 0.25rem 0.5rem -0.25rem rgb(23 49 62 / 0.5);
+  }
+  .stickers.small > :nth-child(2) {
+    margin: 0.3rem 0 0 -0.35rem;
+  }
+  .stickers.small svg {
+    width: 68%;
+    height: 68%;
+  }
+
   .fancy-list li {
     position: relative;
     padding-left: 1.125rem;
