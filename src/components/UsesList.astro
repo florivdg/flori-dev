@@ -13,7 +13,7 @@ const { title, tone, uses } = Astro.props
 <section class:list={['panel', `tone-${tone}`]}>
   <h2 class="heading">{title}</h2>
 
-  <ul class="fancy-list" role="list">
+  <ul class="fancy-list short" role="list">
     {uses.map((u) => (
       <li>
         {u.url ? (

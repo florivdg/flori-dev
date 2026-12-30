@@ -5,9 +5,11 @@ import portrait from '../assets/images/flori.jpg'
 export type StructuredData = { '@type': string } & Record<string, unknown>
 
 export const profiles = {
+  Threads: 'https://www.threads.com/@beyondthevibe.dev',
+  Instagram: 'https://www.instagram.com/beyondthevibe.dev/',
+  Bluesky: 'https://bsky.app/profile/flori.dev',
   Mastodon: 'https://sueden.social/@florivdg',
   GitHub: 'https://github.com/florivdg',
-  Bluesky: 'https://bsky.app/profile/flori.dev',
 }
 
 const name = 'Florian van der Galiën'

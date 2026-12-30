@@ -11,9 +11,11 @@ import SectionHead from '../components/SectionHead.astro'
 import { getAuthor, getPerson, profiles } from '../utils/structuredData'
 import type { SEOData } from '../types/SEO'
 
+import Threads from '../assets/stickers/threads.svg'
+import Instagram from '../assets/stickers/instagram.svg'
+import Bluesky from '../assets/stickers/bluesky.svg'
 import Mastodon from '../assets/stickers/mastodon.svg'
 import GitHub from '../assets/stickers/github.svg'
-import Bluesky from '../assets/stickers/bluesky.svg'
 import imageFlori from '../assets/images/flori.jpg'
 
 /// Page title
@@ -46,13 +48,11 @@ const seo: SEOData = {
 }
 
 const socials = [
+  { name: 'Threads', href: profiles.Threads, Icon: Threads },
+  { name: 'Instagram', href: profiles.Instagram, Icon: Instagram },
+  { name: 'Bluesky', href: profiles.Bluesky, Icon: Bluesky },
   { name: 'Mastodon', href: profiles.Mastodon, Icon: Mastodon },
   { name: 'GitHub', href: profiles.GitHub, Icon: GitHub },
-  {
-    name: 'Bluesky',
-    href: profiles.Bluesky,
-    Icon: Bluesky,
-  },
 ]
 ---
 
@@ -98,7 +98,7 @@ const socials = [
 
     <section class="letter">
       <h2 class="heading mb-5">Now what?</h2>
-      <p>
+      <p class="text-balance">
         That's the end of my homepage. The things I build after hours are in{' '}
         <a
           class="link focus-ring"
@@ -108,14 +108,14 @@ const socials = [
         >
           my portfolio
         </a>
-        . And don't be a stranger: say hi on Mastodon or Bluesky.
+        . And don't be a stranger: come and say hi.
       </p>
 
-      <ul class="mt-6 flex gap-3" role="list">
+      <ul class="mt-6 flex gap-2 sm:gap-3" role="list">
         {socials.map(({ name, href, Icon }) => (
           <li>
             <a
-              class="focus-ring grid size-13 place-items-center rounded-2xl border border-line hover:bg-flip hover:text-flip-ink"
+              class="focus-ring grid size-12 place-items-center sm:size-13 rounded-2xl border border-line hover:bg-flip hover:text-flip-ink"
               href={href}
               target="_blank"
               rel="noopener noreferrer"
