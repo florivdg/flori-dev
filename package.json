@@ -33,7 +33,7 @@
     "@astrojs/vue": "7.1.7",
     "@vercel/speed-insights": "^2.1.1",
     "@vueuse/core": "^15.1.0",
-    "astro": "7.5.4",
+    "astro": "7.5.8",
     "astro-expressive-code": "^0.44.4",
     "satori": "^0.67.2",
     "sharp": "^0.35.6",
