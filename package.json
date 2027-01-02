@@ -51,7 +51,7 @@
     "consola": "^3.4.2",
     "destr": "^2.0.5",
     "fallow": "^4.1.0",
-    "mdast-util-to-hast": "13.2.2",
+    "mdast-util-to-hast": "13.3.0",
     "openai": "^7.82.1",
     "oxlint": "^1.100.0",
     "oxlint-tsgolint": "^7.1.2000",
